@@ -4,83 +4,111 @@ import Navbar from "@/components/layout/Navbar.tsx";
 import Footer from "@/components/layout/Footer.tsx";
 import { useState } from "react";
 import { Modal } from "@/components/layout/Modal.tsx";
+import officeMeetingPhoto from "@assets/images/img_2.png";
+import { GraduationCap } from "lucide-react";
 
 export const Route = createFileRoute('/career')({
     component: CareerPage,
 })
 
-// interface CareerPageProps {
-//     onApply: () => void;
-// }
-
 export default function CareerPage() {
     const [isBookingOpen, setIsBookingOpen] = useState(false);
 
+    const benefits = [
+        {
+            num: "01",
+            title: "Flexible Work Culture",
+            desc: "Whether working in-office with clients or remotely, we provide the software and guidance to do your best work.",
+        },
+        {
+            num: "02",
+            title: "Health & Stability",
+            desc: "Comprehensive health options and year-round client demand beyond the spring filing rush.",
+        },
+        {
+            num: "03",
+            title: "Growth & Partnership",
+            desc: "Clear paths to grow your client book, advance certifications, and mentor upcoming preparers.",
+        },
+    ];
+
     return (
-        <>
+        <div className="min-h-screen bg-background text-foreground font-sans">
             <Navbar isConsultNowClick={setIsBookingOpen} />
-            <div className="bg-white min-h-screen">
+            <main>
                 <CareerTop />
 
                 {/* Professional Development Section */}
-                <div className="py-24">
-                    <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
-                        <div className="relative">
-                            <img src="https://picsum.photos/seed/office/800/800" className="rounded-[3rem] shadow-2xl" alt="Professional Development" />
-                            <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-2xl max-w-xs hidden lg:block">
-                                <div className="text-3xl mb-4">🎓</div>
-                                <h4 className="font-bold text-slate-900 mb-2">Learning Allowance</h4>
-                                <p className="text-sm text-slate-600 leading-relaxed">We cover the costs of CPA renewals, advanced certifications, and international conferences.</p>
+                <section className="py-12 md:py-20">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+                        <div className="lg:col-span-6 relative">
+                            <img
+                                src={officeMeetingPhoto}
+                                referrerPolicy="no-referrer"
+                                className="rounded-2xl border border-border/70 w-full aspect-[4/3] object-cover"
+                                alt="Professional development at Pneuma & DoctorTax"
+                            />
+                            <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 bg-background p-6 rounded-2xl border border-border/80 shadow-lg max-w-xs">
+                                <div className="w-9 h-9 rounded-lg bg-surface border border-border/60 flex items-center justify-center text-primary mb-3">
+                                    <GraduationCap className="w-5 h-5" />
+                                </div>
+                                <h4 className="font-serif font-bold text-primary mb-1">Continuing Education</h4>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                    Support for Enrolled Agent renewals, tax law updates, and licensing workshops.
+                                </p>
                             </div>
                         </div>
-                        <div>
-                            <h2 className="text-4xl font-bold text-slate-900 mb-8 leading-tight">We Invest in the <span className="text-accent">Professionals</span> Who Invest in Our Clients.</h2>
-                            <div className="space-y-8">
-                                <div className="flex gap-6">
-                                    <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center shrink-0 text-accent font-bold text-xl">01</div>
-                                    <div>
-                                        <h4 className="font-bold text-slate-900 mb-2 text-xl">Flexible Work Culture</h4>
-                                        <p className="text-slate-600 leading-relaxed">Whether you work best in a high-rise office or your own home sanctuary, we provide the infrastructure to excel anywhere in the world.</p>
+
+                        <div className="lg:col-span-6 space-y-8">
+                            <div>
+                                <p className="text-xs font-medium tracking-wide text-muted-foreground mb-3">
+                                    Investing in our people
+                                </p>
+                                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary leading-tight text-balance">
+                                    We invest in the professionals who guide our clients.
+                                </h2>
+                            </div>
+
+                            <div className="space-y-6 divide-y divide-border/70">
+                                {benefits.map((b) => (
+                                    <div key={b.num} className="pt-6 first:pt-0 flex gap-4 items-start">
+                                        <span className="w-9 h-9 bg-surface border border-border/70 rounded-lg flex items-center justify-center shrink-0 text-primary font-serif font-bold text-sm tabular-nums">
+                                            {b.num}
+                                        </span>
+                                        <div>
+                                            <h4 className="font-semibold text-primary mb-1">{b.title}</h4>
+                                            <p className="text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex gap-6">
-                                    <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center shrink-0 text-accent font-bold text-xl">02</div>
-                                    <div>
-                                        <h4 className="font-bold text-slate-900 mb-2 text-xl">Health & Longevity</h4>
-                                        <p className="text-slate-600 leading-relaxed">Premium health insurance is just the start. We provide wellness stipends, mental health support, and generous sabbatical programs.</p>
-                                    </div>
-                                </div>
-                                <div className="flex gap-6">
-                                    <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center shrink-0 text-accent font-bold text-xl">03</div>
-                                    <div>
-                                        <h4 className="font-bold text-slate-900 mb-2 text-xl">Equity & Ownership</h4>
-                                        <p className="text-slate-600 leading-relaxed">We believe in shared success. Senior partners and long-term associates participate in the firm's growth through meaningful equity programs.</p>
-                                    </div>
-                                </div>
+                                ))}
                             </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
                 {/* CTA */}
-                <div className="bg-primary py-32 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-1/2 h-full bg-indigo-600/10 blur-3xl rounded-full"></div>
-                    <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-                        <h2 className="text-5xl font-bold text-white mb-8">Not finding the right role?</h2>
-                        <p className="text-xl text-slate-400 mb-12">
-                            Exceptional talent shouldn't wait for a job posting. Send us your portfolio or CV, and let's discuss how your expertise fits into the Elite Ledger & Shield vision.
-                        </p>
-                        <button
-                            // onClick={onApply}
-                            className="px-12 py-5 bg-accent text-white cursor-pointer rounded-2xl font-bold hover:bg-primary transition-all shadow-xl shadow-accent/40"
-                        >
-                            Send a General Inquiry
-                        </button>
+                <section className="py-12 md:py-16">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="bg-primary text-primary-foreground rounded-3xl p-8 sm:p-12 lg:p-16 text-center">
+                            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">
+                                Interested in joining Pneuma &amp; DoctorTax?
+                            </h2>
+                            <p className="text-base text-primary-foreground/80 max-w-xl mx-auto mb-8 leading-relaxed">
+                                Reach out to tell us about your tax preparation, licensing, or advisory background and explore open opportunities.
+                            </p>
+                            <button
+                                type="button"
+                                onClick={() => setIsBookingOpen(true)}
+                                className="px-7 py-3.5 bg-white text-primary text-sm font-semibold rounded-full hover:bg-secondary hover:text-primary transition-colors cursor-pointer"
+                            >
+                                Send a general inquiry
+                            </button>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <Modal isOpen={isBookingOpen} onClose={setIsBookingOpen} />
+                </section>
+            </main>
             <Footer />
-        </>
+            <Modal isOpen={isBookingOpen} onClose={setIsBookingOpen} />
+        </div>
     );
-};
+}

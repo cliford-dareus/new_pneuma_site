@@ -1,10 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { SERVICES } from "@/components/sections/Services.tsx";
-import { Button } from "@/components/ui/button.tsx";
 import { useEffect, useState } from "react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card.tsx";
-import { motion, useAnimate } from "framer-motion";
-import { Check } from "lucide-react";
+import { ArrowRight, Check, Mail, Phone } from "lucide-react";
 import { Modal } from '@/components/layout/Modal';
 
 export const Route = createFileRoute('/services/$serviceId')({
@@ -16,55 +13,64 @@ function RouteComponent() {
     const service = Route.useLoaderData();
     const [isBookingOpen, setIsBookingOpen] = useState(false);
 
-    const [scope, animate] = useAnimate();
-
-    useEffect(() => {
-        const playAnimations = async () => {
-            // Animate the div to the right, then left, then back to the center
-            await animate(scope.current, { x: 100, y: -100, scale: 5 }, { duration: 1 }); // First animation
-            await animate(scope.current, { x: -100 }, { duration: 0.5 }); // Second animation (waits for the first)
-            await animate(scope.current, { x: 0, y: 0, scale: 1 }, { duration: 0.5 });   // Third animation (waits for the second)
-        };
-
-        playAnimations();
-    }, [service?.id, animate, scope]); // Empty dependency array ensures it runs once on mount
-
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [service?.id]);
 
+    if (!service) {
+        return (
+            <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-6">
+                <h1 className="font-serif text-3xl font-bold text-primary">Service not found</h1>
+                <p className="text-muted-foreground">
+                    The service you are looking for is unavailable. Explore our main offerings on the homepage.
+                </p>
+                <Link
+                    to="/"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-full"
+                >
+                    Back to home
+                </Link>
+            </div>
+        );
+    }
+
     return (
-        <div>
-            <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
-                {/* Abstract Shapes */}
-                <div className="absolute top-0 right-0 w-1/2 h-full bg-white/5 skew-x-12 transform origin-top-right" />
-
-                <div className="container mx-auto px-4 relative z-10">
-                    <div className="grid md:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="space-y-6"
-                        >
-                            {/*<h2 className="text-secondary font-semibold tracking-wide uppercase text-sm">{service?.title}</h2>*/}
-                            <h3 className="text-4xl md:text-5xl font-serif font-bold leading-tight">
-                                {service?.description.split(".")[0]}.
-                            </h3>
-                            <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                                {service?.long_desc}
+        <div className="bg-background text-foreground font-sans">
+            {/* Hero */}
+            <section className="pt-6 pb-12">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="bg-primary text-primary-foreground rounded-3xl p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-10 items-center">
+                        <div className="lg:col-span-8 space-y-5">
+                            <p className="text-xs font-medium tracking-wide text-secondary">
+                                Service overview · {service.title}
                             </p>
-                            <div className="pt-6">
-                                <Button className="bg-white text-primary hover:bg-white/90 h-12 px-8 font-semibold">
-                                    Meet Our Team
-                                </Button>
+                            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight text-balance">
+                                {service.description.split(".")[0]}.
+                            </h1>
+                            <p className="text-base sm:text-lg text-primary-foreground/80 leading-relaxed max-w-2xl">
+                                {service.long_desc}
+                            </p>
+                            <div className="pt-3 flex flex-wrap gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsBookingOpen(true)}
+                                    className="px-6 py-3 bg-white text-primary text-sm font-semibold rounded-full hover:bg-secondary hover:text-primary transition-colors inline-flex items-center gap-2 cursor-pointer"
+                                >
+                                    Request a Consultation
+                                    <ArrowRight className="w-4 h-4" />
+                                </button>
+                                <Link
+                                    to="/about"
+                                    className="px-6 py-3 bg-white/10 text-white text-sm font-medium rounded-full hover:bg-white/20 transition-colors"
+                                >
+                                    Meet our team
+                                </Link>
                             </div>
-                        </motion.div>
+                        </div>
 
-                        <div className="hidden lg:flex justify-center">
-                            <div className="w-64 h-64 bg-white/10 backdrop-blur-3xl border border-white/20 rounded-[3rem] flex items-center justify-center text-9xl shadow-inner animate-pulse-slow overflow-hidden">
-                                <div ref={scope}>
-                                    {service?.icon && <service.icon className="h-20 w-20 text-secondary group-hover:text-primary-foreground" />}
-                                </div>
+                        <div className="lg:col-span-4 hidden lg:flex justify-center">
+                            <div className="w-48 h-48 rounded-3xl bg-white/10 border border-white/15 flex items-center justify-center">
+                                {service.icon && <service.icon className="h-16 w-16 text-secondary" />}
                             </div>
                         </div>
                     </div>
@@ -72,127 +78,127 @@ function RouteComponent() {
             </section>
 
             {/* Main Content */}
-            <div className="py-24 max-w-7xl mx-auto px-4">
-                <div className="grid lg:grid-cols-3 gap-16">
-                    <div className="lg:col-span-2">
-                        <h2 className="text-3xl font-bold text-slate-900 mb-12">Core Features & Capabilities</h2>
-                        <div className="grid sm:grid-cols-2 gap-8">
-                            {service?.features?.map((feature, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: i * 0.1, duration: 0.5 }}
-                                    viewport={{ once: true }}
-                                >
-                                    <Card key={i}
-                                        className="rounded-2xl border-border/50 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
-                                        <CardHeader>
-                                            <div
-                                                className="h-10 w-10 font-bold rounded-lg bg-secondary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                                                0{i + 1}
-                                            </div>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <h4 className="text-lg font-bold text-slate-900 mb-2">{feature}</h4>
-                                            <p className="text-sm text-slate-600 leading-relaxed">
-                                                Advanced support and strategic implementation
-                                                of {feature.toLowerCase()} for
-                                                maximum efficiency and security.
-                                            </p>
-                                        </CardContent>
-                                    </Card>
-                                </motion.div>
-                            ))}
-                        </div>
-
-                        <div className="mt-20">
-                            <h2 className="text-3xl font-bold text-slate-900 mb-12">Frequently Asked Questions</h2>
-                            <div className="space-y-6">
-                                {service?.faq?.map((item, i) => (
-                                    <details key={i}
-                                        className="group p-6 rounded-2xl bg-white border border-slate-200 cursor-pointer">
-                                        <summary
-                                            className="list-none flex justify-between items-center font-bold text-slate-900">
-                                            {item.q}
-                                            <span
-                                                className="text-primary group-open:rotate-180 transition-transform">
-                                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path
-                                                    strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
-                                                    d="M19 9l-7 7-7-7"></path></svg>
-                                            </span>
-                                        </summary>
-                                        <p className="mt-4 text-slate-600 leading-relaxed">
-                                            {item.a}
+            <section className="py-12 md:py-20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+                    <div className="lg:col-span-8 space-y-16">
+                        <div>
+                            <h2 className="font-serif text-3xl font-bold text-primary mb-8">
+                                Core features &amp; capabilities
+                            </h2>
+                            <div className="grid sm:grid-cols-2 gap-5">
+                                {service.features?.map((feature, i) => (
+                                    <div
+                                        key={i}
+                                        className="p-6 rounded-2xl bg-surface border border-border/70"
+                                    >
+                                        <span className="inline-flex h-8 w-8 rounded-lg bg-background border border-border/70 items-center justify-center text-xs font-bold text-primary tabular-nums mb-4">
+                                            0{i + 1}
+                                        </span>
+                                        <h3 className="font-serif text-lg font-bold text-primary mb-2">
+                                            {feature}
+                                        </h3>
+                                        <p className="text-sm text-muted-foreground leading-relaxed">
+                                            Dedicated guidance and precise handling of {feature.toLowerCase()} tailored to your goals.
                                         </p>
-                                    </details>
+                                    </div>
                                 ))}
                             </div>
                         </div>
+
+                        {service.faq && service.faq.length > 0 && (
+                            <div>
+                                <h2 className="font-serif text-3xl font-bold text-primary mb-8">
+                                    Frequently asked questions
+                                </h2>
+                                <div className="space-y-4">
+                                    {service.faq.map((item, i) => (
+                                        <details
+                                            key={i}
+                                            className="group p-6 rounded-2xl bg-surface border border-border/70 cursor-pointer"
+                                        >
+                                            <summary className="list-none flex justify-between items-center font-semibold text-primary">
+                                                {item.q}
+                                                <span className="text-primary group-open:rotate-180 transition-transform ml-4">
+                                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                                                    </svg>
+                                                </span>
+                                            </summary>
+                                            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                                                {item.a}
+                                            </p>
+                                        </details>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
 
-                    <div className="lg:col-span-1">
-                        <div className="sticky top-32 space-y-8">
-                            <div
-                                className="p-8 rounded-3xl bg-accent text-white shadow-2xl shadow-indigo-600/20 relative">
-                                <div className="absolute top-0 right-0 w-full h-full bg-white/5 " />
-                                <h3 className="text-2xl font-bold mb-6">Key Benefits</h3>
-                                <ul className="space-y-4">
-                                    {service?.benefits?.map((benefit, i) => (
-                                        <li key={i} className="flex items-start gap-4">
-                                            <div className="mt-1 bg-white/20 p-1 rounded-full">
-                                                <Check size={18} />
-                                            </div>
-                                            <span className="font-medium">{benefit}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                    <div className="lg:col-span-4">
+                        <div className="sticky top-28 space-y-6">
+                            {service.benefits && service.benefits.length > 0 && (
+                                <div className="p-7 rounded-2xl bg-primary text-primary-foreground">
+                                    <h3 className="font-serif text-2xl font-bold text-white mb-5">Key benefits</h3>
+                                    <ul className="space-y-4">
+                                        {service.benefits.map((benefit, i) => (
+                                            <li key={i} className="flex items-start gap-3 text-sm text-primary-foreground/90">
+                                                <span className="mt-0.5 w-5 h-5 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                                    <Check className="w-3.5 h-3.5 text-secondary" />
+                                                </span>
+                                                <span>{benefit}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
 
-                            <div className="p-8 rounded-3xl border border-slate-200 bg-white">
-                                <h3 className="text-xl font-bold text-slate-900 mb-6">Need expert help?</h3>
-                                <p className="text-slate-600 text-sm mb-8 leading-relaxed">
-                                    Our team
-                                    of {service?.category === 'Tax' ? 'CPAs and Tax Lawyers' : 'Insurance Risk Managers'} is
-                                    ready to assist you.
+                            <div className="p-7 rounded-2xl border border-border/80 bg-surface space-y-5">
+                                <h3 className="font-serif text-xl font-bold text-primary">Need advisor guidance?</h3>
+                                <p className="text-muted-foreground text-sm leading-relaxed">
+                                    Our Enrolled Agents and licensed insurance specialists are ready to assist you.
                                 </p>
-                                <div className="space-y-4">
-                                    <div className="flex items-center gap-4 text-sm text-slate-700">
-                                        <div
-                                            className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">📞
-                                        </div>
-                                        <span>(800) 555-ELITE</span>
+                                <div className="space-y-3 text-sm text-foreground">
+                                    <div className="flex items-center gap-3">
+                                        <span className="w-8 h-8 rounded-lg bg-background border border-border/70 flex items-center justify-center text-primary">
+                                            <Phone className="w-4 h-4" />
+                                        </span>
+                                        <span className="tabular-nums">(305) 555-0123</span>
                                     </div>
-                                    <div className="flex items-center gap-4 text-sm text-slate-700">
-                                        <div
-                                            className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">📧
-                                        </div>
-                                        <span>advisor@elite-ls.com</span>
+                                    <div className="flex items-center gap-3">
+                                        <span className="w-8 h-8 rounded-lg bg-background border border-border/70 flex items-center justify-center text-primary">
+                                            <Mail className="w-4 h-4" />
+                                        </span>
+                                        <span className="truncate">contact@pneumafinancial.com</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
             {/* Bottom CTA */}
-            <div className="bg-primary/4 py-24">
-                <div className="max-w-4xl mx-auto px-4 text-center">
-                    <h2 className="text-4xl font-bold text-slate-900 mb-6">Ready to secure your future?</h2>
-                    <p className="text-lg text-slate-600 mb-10">
-                        Let's discuss how our {service?.title} can be tailored to your specific goals and risk
-                        tolerance.
-                    </p>
-                    <button
-                        onClick={() => setIsBookingOpen(true)}
-                        className="px-10 py-5 bg-accent text-white rounded-2xl font-bold text-lg hover:bg-primary transition-all shadow-xl shadow-indigo-600/30">
-                        Schedule a Free Consultation
-                    </button>
+            <section className="py-12 md:py-16">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="bg-surface border border-border/70 rounded-3xl p-8 sm:p-12 text-center">
+                        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary mb-4">
+                            Ready to move forward with clarity?
+                        </h2>
+                        <p className="text-base text-muted-foreground max-w-xl mx-auto mb-8">
+                            Let&apos;s discuss how our {service.title.toLowerCase()} service can be tailored to your goals.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setIsBookingOpen(true)}
+                            className="px-7 py-3.5 bg-primary text-primary-foreground rounded-full font-medium text-sm hover:bg-primary/90 transition-colors cursor-pointer"
+                        >
+                            Schedule a free consultation
+                        </button>
+                    </div>
                 </div>
-            </div>
-            
+            </section>
+
             <Modal isOpen={isBookingOpen} onClose={setIsBookingOpen} />
         </div>
-    )
+    );
 }

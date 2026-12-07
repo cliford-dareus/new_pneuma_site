@@ -1,68 +1,67 @@
-import {motion} from "framer-motion";
-import {LucideMapPin, LucideSparkles, LucideUsers} from "lucide-react";
+import { MapPin, Sparkles, Users } from "lucide-react";
 
 function CareerTop() {
+    const pillars = [
+        {
+            icon: Sparkles,
+            title: "Modern Tax Practice",
+            description: "Gain access to streamlined professional tax software and ongoing technical support.",
+        },
+        {
+            icon: Users,
+            title: "Direct Mentorship",
+            description: "Collaborate with Enrolled Agents and senior specialists to solve complex client scenarios.",
+        },
+        {
+            icon: MapPin,
+            title: "Doctor Tax School",
+            description: "Sharpen your preparation and representation skills through our dedicated training program.",
+        },
+    ];
+
     return (
         <>
             {/* Hero */}
-            <div className="relative py-24 bg-primary overflow-hidden text-primary-foreground">
-                {/*<div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">*/}
-                {/*    <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-indigo-500 rounded-full blur-3xl"></div>*/}
-                {/*    <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-slate-400 rounded-full blur-3xl"></div>*/}
-                {/*</div>*/}
-
-                <div className="container mx-auto px-4 relative z-10">
-                    <motion.div
-                        initial={{opacity: 0, y: 20}}
-                        animate={{opacity: 1, y: 0}}
-                        className="max-w-3xl"
-                    >
-                        <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-8">
-                            The Next <span
-                            className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-cyan-400 italic">Chapter</span> in
-                            Your <span
-                            className="text-transparent italic bg-clip-text bg-gradient-to-r from-secondary to-cyan-400">Excellence</span>.
-                        </h1>
-                        <p className="text-xl text-primary-foreground/80 leading-relaxed">
-                            We provide complete solutions for tax professionals, including IRS representation, audit
-                            defense, expert consulting, tax preparation training through Doctor Tax School, professional
-                            tax software, and ongoing technical support.
+            <section className="pt-6 pb-12">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="bg-primary text-primary-foreground rounded-3xl p-8 sm:p-12 lg:p-16">
+                        <p className="text-xs font-medium tracking-wide text-secondary mb-4">
+                            Careers &amp; Doctor Tax School
                         </p>
-                    </motion.div>
+                        <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight text-balance max-w-3xl mb-6">
+                            The next chapter in your{" "}
+                            <span className="italic font-normal text-secondary">practice</span>.
+                        </h1>
+                        <p className="text-base sm:text-lg text-primary-foreground/80 leading-relaxed max-w-2xl">
+                            We support tax professionals and advisors with IRS representation training, audit defense collaboration, Doctor Tax School education, professional tax software, and responsive technical guidance.
+                        </p>
+                    </div>
                 </div>
-            </div>
+            </section>
 
             {/* Why Join Us */}
-            <div className="py-24 max-w-7xl mx-auto px-4">
-                <div className="grid md:grid-cols-3 gap-12">
-                    <div className="p-8 rounded-[2.5rem] bg-slate-50 border border-slate-100">
-                        <div className="w-14 h-14 bg-green-100 text-accent rounded-2xl flex items-center justify-center mb-6">
-                            <LucideSparkles className="w-7 h-7" />
-                        </div>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-4">AI-Augmented Practice</h3>
-                        <p className="text-slate-600 leading-relaxed">
-                            Gain access to our cutting-edge tools to streamline your tax preparation process
-                        </p>
-                    </div>
-                    <div className="p-8 rounded-[2.5rem] bg-slate-50 border border-slate-100">
-                        <div className="w-14 h-14 bg-green-100 text-accent rounded-2xl flex items-center justify-center mb-6">
-                            <LucideUsers className="w-7 h-7" />
-                        </div>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-4">Elite Mentorship</h3>
-                        <p className="text-slate-600 leading-relaxed">
-                            Gain insights from industry experts to tackle complex tax scenarios </p>
-                    </div>
-                    <div className="p-8 rounded-[2.5rem] bg-slate-50 border border-slate-100">
-                        <div className="w-14 h-14 bg-green-100 text-accent rounded-2xl flex items-center justify-center mb-6">
-                            <LucideMapPin className="w-7 h-7" />
-                        </div>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-4">Global Impact</h3>
-                        <p className="text-slate-600 leading-relaxed">
-                            Sharpen your skills with our renowned Doctor Tax School program.
-                        </p>
+            <section className="py-12 md:py-16">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid md:grid-cols-3 gap-6">
+                        {pillars.map((pillar) => (
+                            <div
+                                key={pillar.title}
+                                className="p-7 rounded-2xl bg-surface border border-border/70"
+                            >
+                                <div className="w-11 h-11 bg-background border border-border/70 text-primary rounded-xl flex items-center justify-center mb-5">
+                                    <pillar.icon className="w-5 h-5" />
+                                </div>
+                                <h3 className="font-serif text-xl font-bold text-primary mb-2">
+                                    {pillar.title}
+                                </h3>
+                                <p className="text-sm text-muted-foreground leading-relaxed">
+                                    {pillar.description}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </div>
-            </div>
+            </section>
         </>
     );
 }

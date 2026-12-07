@@ -1,156 +1,172 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { Social } from "@/components/sections/Social.tsx";
-import { useForm, ValidationError } from '@formspree/react';
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useForm, ValidationError } from "@formspree/react";
+import heroPortrait from "@assets/images/hero_managing_partner_1796677991936.jpg";
 
 export default function Contact() {
     const [state, handleSubmit] = useForm("mlgvawgo");
 
-    if (state.succeeded) {
-        return <div>Thank you for your message!</div>;
-    }
-
     return (
-        <section id="contact" className="py-24 bg-background">
-            <div className="container mx-auto px-4">
-                <div className="bg-primary/5 rounded-2xl p-4 md:p-8">
-                    <div className="mb-12 md:max-w-1/2">
-                        <h2 className="text-4xl font-bold font-serif text-primary mb-4">Let's Discuss Your Financial
-                            Future</h2>
-                        <p className="text-lg text-muted-foreground">
-                            Ready to maximize your tax refund or secure your family's future with the right
-                            insurance? Contact us today for a free consultation.
-                        </p>
-                    </div>
+        <section id="contact" className="pt-8 bg-background">
+            <div className="bg-primary text-primary-foreground rounded-t-[2rem] md:rounded-t-[2.5rem] py-16 md:py-20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid lg:grid-cols-12 gap-12 items-start">
+                        {/* Left Column */}
+                        <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+                            <div className="space-y-5">
+                                <p className="text-xs font-medium tracking-wide text-secondary">
+                                    11 · Let&apos;s start a conversation
+                                </p>
+                                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight text-balance">
+                                    Your next chapter starts with clarity.
+                                </h2>
+                                <p className="text-primary-foreground/80 text-base leading-relaxed">
+                                    Tell us a little about your tax, insurance, or business goals. We&apos;ll arrange an introductory consultation and show you where we can help.
+                                </p>
 
-                    <div className="grid md:grid-cols-2 gap-8 ">
-                        <Card className="border-border/50 shadow-lg">
-                            <CardContent className="p-4 md:p-12">
-                                <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <div className="space-y-4">
-                                        <div className="space-y-2">
-                                            <Label htmlFor="name">Full Name</Label>
-                                            <Input id="name" placeholder="John Doe" />
-                                            <ValidationError
-                                                prefix="Name"
-                                                field="name"
-                                                errors={state.errors}
-                                            />
+                                <div className="pt-4 space-y-2 text-sm text-primary-foreground/85">
+                                    <p className="font-medium text-white">contact@pneumafinancial.com</p>
+                                    <p className="tabular-nums">(305) 555-0123 · +1 (305) 336-4390</p>
+                                    <p className="text-primary-foreground/65 pt-2">
+                                        633 NE 167 St Suite 1011, North Miami Beach, FL 33162
+                                    </p>
+                                    <p className="text-primary-foreground/65">
+                                        Monday–Friday, 9:00–18:00 · In-office &amp; remote consultations
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Advisor Preview Strip */}
+                            <div className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-4 max-w-sm">
+                                <img
+                                    src={heroPortrait}
+                                    alt="Senior Advisor"
+                                    referrerPolicy="no-referrer"
+                                    className="w-12 h-12 rounded-lg object-cover object-top shrink-0"
+                                />
+                                <div>
+                                    <p className="text-xs text-secondary">Your first conversation</p>
+                                    <p className="text-sm font-semibold text-white">Pneuma &amp; DoctorTax Team</p>
+                                    <p className="text-xs text-primary-foreground/70">A real person. A clear next step.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right Column: Form */}
+                        <div className="lg:col-span-7">
+                            <div className="bg-white/5 border border-white/12 rounded-2xl p-6 sm:p-8 lg:p-10">
+                                {state.succeeded ? (
+                                    <div className="py-12 text-center space-y-4">
+                                        <div className="w-12 h-12 rounded-full bg-secondary/20 text-secondary flex items-center justify-center mx-auto">
+                                            <CheckCircle2 className="w-6 h-6" />
                                         </div>
-                                        <div className="space-y-2">
-                                            <Label htmlFor="email">Email Address</Label>
-                                            <Input id="email" type="email" placeholder="john@example.com" />
-                                            <ValidationError
-                                                prefix="Email"
-                                                field="email"
-                                                errors={state.errors}
-                                            />
-                                        </div>
-                                        <div className="space-y-2">
-                                            <Label htmlFor="phone">Phone Number</Label>
-                                            <Input id="phone" type="tel" placeholder="(555) 123-4567" />
-                                            <ValidationError
-                                                prefix="Phone"
-                                                field="phone"
-                                                errors={state.errors}
-                                            />
-                                        </div>
+                                        <h3 className="font-serif text-2xl font-bold text-white">
+                                            Thank you for reaching out
+                                        </h3>
+                                        <p className="text-sm text-primary-foreground/80 max-w-md mx-auto leading-relaxed">
+                                            Your inquiry has been received. An advisor from Pneuma &amp; DoctorTax will follow up within one business day.
+                                        </p>
                                     </div>
-
-                                    <div className="space-y-4">
-                                        <div className="space-y-2">
-                                            <Label htmlFor="service">Service Interested In</Label>
-                                            <Select name="service">
-                                                <SelectTrigger>
-                                                    <SelectValue placeholder="Select a service" />
-                                                </SelectTrigger>
-                                                <SelectContent id="service">
-                                                    <SelectItem value="tax">Tax Preparation</SelectItem>
-                                                    <SelectItem value="insurance">Insurance</SelectItem>
-                                                    <SelectItem value="consulting">Business Consulting</SelectItem>
-                                                    <SelectItem value="other">Other</SelectItem>
-                                                </SelectContent>
-                                            </Select>
-                                            <ValidationError
-                                                prefix="Service"
-                                                field="service"
-                                                errors={state.errors}
-                                            />
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="space-y-5">
+                                        <div className="grid sm:grid-cols-2 gap-5">
+                                            <div>
+                                                <label htmlFor="contact-name" className="block text-xs font-medium text-primary-foreground/80 mb-2">
+                                                    Your name
+                                                </label>
+                                                <input
+                                                    id="contact-name"
+                                                    name="name"
+                                                    type="text"
+                                                    required
+                                                    placeholder="Full name"
+                                                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
+                                                />
+                                                <ValidationError prefix="Name" field="name" errors={state.errors} />
+                                            </div>
+                                            <div>
+                                                <label htmlFor="contact-email" className="block text-xs font-medium text-primary-foreground/80 mb-2">
+                                                    Email address
+                                                </label>
+                                                <input
+                                                    id="contact-email"
+                                                    name="email"
+                                                    type="email"
+                                                    required
+                                                    placeholder="you@example.com"
+                                                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
+                                                />
+                                                <ValidationError prefix="Email" field="email" errors={state.errors} />
+                                            </div>
                                         </div>
-                                        <div className="space-y-2">
-                                            <Label htmlFor="message">Message</Label>
-                                            <Textarea
-                                                id="message"
+
+                                        <div className="grid sm:grid-cols-2 gap-5">
+                                            <div>
+                                                <label htmlFor="contact-phone" className="block text-xs font-medium text-primary-foreground/80 mb-2">
+                                                    Phone number
+                                                </label>
+                                                <input
+                                                    id="contact-phone"
+                                                    name="phone"
+                                                    type="tel"
+                                                    placeholder="(305) 555-0123"
+                                                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
+                                                />
+                                                <ValidationError prefix="Phone" field="phone" errors={state.errors} />
+                                            </div>
+                                            <div>
+                                                <label htmlFor="contact-service" className="block text-xs font-medium text-primary-foreground/80 mb-2">
+                                                    Service interested in
+                                                </label>
+                                                <select
+                                                    id="contact-service"
+                                                    name="service"
+                                                    className="w-full px-4 py-3 rounded-xl bg-primary border border-white/15 text-sm text-white focus:outline-none focus:border-secondary transition-colors"
+                                                >
+                                                    <option value="">Select a service...</option>
+                                                    <option value="Tax Preparation">Tax Preparation &amp; Planning</option>
+                                                    <option value="Comprehensive Insurance">Comprehensive Insurance</option>
+                                                    <option value="Business Consulting">Business Consulting</option>
+                                                    <option value="Immigration">Immigration &amp; Translation</option>
+                                                </select>
+                                                <ValidationError prefix="Service" field="service" errors={state.errors} />
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label htmlFor="contact-message" className="block text-xs font-medium text-primary-foreground/80 mb-2">
+                                                What support are you looking for?
+                                            </label>
+                                            <textarea
+                                                id="contact-message"
+                                                name="message"
+                                                rows={4}
+                                                required
                                                 placeholder="Tell us a bit about what you're looking for..."
-                                                className="min-h-30"
+                                                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors resize-none"
                                             />
-                                            <ValidationError
-                                                prefix="Message"
-                                                field="message"
-                                                errors={state.errors}
-                                            />
+                                            <ValidationError prefix="Message" field="message" errors={state.errors} />
                                         </div>
-                                    </div>
 
-                                    <div className="md:col-span-2 pt-4">
-                                        <Button
-                                            className="w-full md:w-auto min-w-50 text-lg h-12 bg-primary hover:bg-primary/90">
-                                            Send Message
-                                        </Button>
-                                    </div>
-                                </form>
-                            </CardContent>
-                        </Card>
-
-                        <div className="space-y-6">
-                            <Card className="p-4 border-l-4 border-l-secondary shadow-sm">
-                                <div className="flex items-start gap-4">
-                                    <div className="bg-primary/10 p-2 rounded-full text-primary">
-                                        <MapPin className="h-4 w-4" />
-                                    </div>
-                                    <div>
-                                        <h4 className="font-bold text-primary">Visit Our Office</h4>
-                                        <p className="text-muted-foreground">633 NE 167 St Suite 1011<br />North Miami
-                                            Beach, FL 33162</p>
-                                    </div>
-                                </div>
-                            </Card>
-
-                            <Card className="p-4 border-l-4 border-l-secondary shadow-sm">
-                                <div className="flex items-start gap-4">
-                                    <div className="bg-primary/10 p-2 rounded-full text-primary">
-                                        <Phone className="h-4 w-4" />
-                                    </div>
-                                    <div>
-                                        <h4 className="font-bold text-primary">Call Us</h4>
-                                        <p className="text-muted-foreground">(305) 555-0123</p>
-                                        <p className="text-sm text-muted-foreground">Mon-Fri: 9am - 6pm</p>
-                                    </div>
-                                </div>
-                            </Card>
-
-                            <Card className="p-4 border-l-4 border-l-secondary shadow-sm">
-                                <div className="flex items-start gap-4">
-                                    <div className="bg-primary/10 p-2 rounded-full text-primary">
-                                        <Mail className="h-4 w-4" />
-                                    </div>
-                                    <div>
-                                        <h4 className="font-bold text-primary">Email Us</h4>
-                                        <p className="text-muted-foreground">contact@pneumafinancial.com</p>
-                                    </div>
-                                </div>
-                            </Card>
-
-                            <Social />
+                                        <div className="pt-1 space-y-3">
+                                            <p className="text-xs text-primary-foreground/60">
+                                                By sending this request, you agree to be contacted about your inquiry.
+                                            </p>
+                                            <button
+                                                type="submit"
+                                                disabled={state.submitting}
+                                                className="w-full py-3.5 px-6 bg-white text-primary text-sm font-semibold rounded-full hover:bg-secondary hover:text-primary transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                                            >
+                                                {state.submitting ? "Sending request..." : "Send consultation request"}
+                                                <ArrowRight className="w-4 h-4" />
+                                            </button>
+                                        </div>
+                                    </form>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
     );
-};
+}

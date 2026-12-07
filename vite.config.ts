@@ -16,4 +16,9 @@ export default defineConfig({
             "@assets": path.resolve(import.meta.dirname, "./src/assets"),
         },
     },
+    server: {
+        host: '0.0.0.0',
+        port: 3000,
+        allowedHosts: true,
+    },
 })

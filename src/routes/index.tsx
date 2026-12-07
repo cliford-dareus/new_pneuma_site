@@ -2,11 +2,12 @@ import { createFileRoute } from '@tanstack/react-router'
 import Navbar from "@/components/layout/Navbar.tsx";
 import Hero from "@/components/sections/Hero.tsx";
 import Services from "@/components/sections/Services.tsx";
+import About from "@/components/sections/About.tsx";
+import Calculator from "@/components/sections/Calculator.tsx";
 import Testimonials from "@/components/sections/Testimonials.tsx";
+import FAQ from "@/components/sections/Faq.tsx";
 import Contact from "@/components/sections/Contact.tsx";
 import Footer from "@/components/layout/Footer.tsx";
-import About from "@/components/sections/About.tsx";
-import FAQ from "@/components/sections/Faq.tsx";
 import { Modal } from "@/components/layout/Modal.tsx";
 import { useEffect, useState } from "react";
 
@@ -31,11 +32,12 @@ function Index() {
             <Navbar isConsultNowClick={setIsBookingOpen} isScrolled={isScrolled} />
             <main>
                 <Hero isScheduleClick={setIsBookingOpen} />
-                <Services />
+                <Services onDiscussClick={setIsBookingOpen} />
                 <About isContactSpecialistClick={setIsBookingOpen} />
-                <FAQ />
+                <Calculator onDiscussNumbers={setIsBookingOpen} />
+                <Testimonials onBookClick={setIsBookingOpen} />
+                <FAQ onConsultClick={setIsBookingOpen} />
                 <Contact />
-                <Testimonials />
             </main>
             <Footer />
             <Modal isOpen={isBookingOpen} onClose={setIsBookingOpen} />
