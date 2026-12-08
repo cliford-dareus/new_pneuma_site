@@ -1,4 +1,3 @@
-import heroPortrait from "@assets/images/hero_managing_partner_1796677991936.jpg";
 import { ArrowRight } from "lucide-react";
 
 type HeroProps = {
@@ -92,14 +91,14 @@ export default function Hero({ isScheduleClick }: HeroProps) {
 
                         {/* Right Column: Editorial Portrait */}
                         <div className="lg:col-span-6">
-                            <div className="relative h-full min-h-[380px] sm:min-h-[460px] rounded-2xl overflow-hidden bg-muted">
+                            <div className="relative h-full min-h-[420px] sm:min-h-[520px] rounded-2xl overflow-hidden bg-muted">
                                 <img
-                                    src={heroPortrait}
+                                    src="/assets/aistudio/milfort-pic_4x_b53b5e44.webp"
                                     alt="Senior financial and tax advisor at Pneuma & DoctorTax"
                                     referrerPolicy="no-referrer"
-                                    className="w-full h-full object-cover object-top"
+                                    className="w-full h-full object-cover object-center"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                                 <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 bg-primary/90 backdrop-blur-sm text-white rounded-xl px-5 py-4 border border-white/10">
                                     <p className="font-semibold text-sm">Pneuma &amp; DoctorTax Advisors</p>
                                     <p className="text-xs text-white/75 mt-0.5">
