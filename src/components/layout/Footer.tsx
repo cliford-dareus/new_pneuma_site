@@ -29,6 +29,7 @@ export default function Footer() {
                         <ul className="space-y-2.5 text-sm text-primary-foreground/80">
                             <li><Link to="/" className="hover:text-secondary transition-colors">Home</Link></li>
                             <li><Link to="/about" className="hover:text-secondary transition-colors">Our firm</Link></li>
+                            <li><a href="/#contact" className="hover:text-secondary transition-colors">Contact</a></li>
                             <li><a href="/#approach" className="hover:text-secondary transition-colors">Our approach</a></li>
                             <li><Link to="/career" className="hover:text-secondary transition-colors">Careers &amp; Tax School</Link></li>
                             <li><a href="/#faq" className="hover:text-secondary transition-colors">FAQ</a></li>
@@ -91,8 +92,8 @@ export default function Footer() {
                 <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-primary-foreground/60">
                     <p>&copy; {new Date().getFullYear()} Pneuma &amp; DoctorTax Financial Services. All rights reserved.</p>
                     <div className="flex items-center gap-6">
-                        <a href="/#contact" className="hover:text-white transition-colors">Privacy Policy</a>
-                        <a href="/#contact" className="hover:text-white transition-colors">Terms of Use</a>
+                        <a href="/privacy.html" className="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="/terms.html" className="hover:text-white transition-colors">Terms of Use</a>
                     </div>
                 </div>
             </div>

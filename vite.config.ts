@@ -3,10 +3,11 @@ import path from "path"
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import tanstackRouter from "@tanstack/router-plugin/vite";
+import { agentResourcesPlugin } from './vite.agent-resources'
 
 // https://vite.dev/config/
 export default defineConfig({
-    plugins: [tanstackRouter({
+    plugins: [agentResourcesPlugin(), tanstackRouter({
         target: 'react',
         autoCodeSplitting: true,
     }), react(), tailwindcss()],
