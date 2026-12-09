@@ -79,35 +79,40 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
 
                     <div className="grid md:grid-cols-3 gap-6 items-stretch">
                         {/* Card 1 */}
-                        <div className="bg-surface border border-border/80 rounded-2xl p-7 flex flex-col justify-between">
+                        <div className="bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
                             <div>
-                                <p className="text-xs font-medium text-muted-foreground mb-2">
-                                    Individual &amp; Sole Prop
+                                <div className="pb-6 border-b border-border/70">
+                                    <p className="text-sm font-medium text-muted-foreground">
+                                        Tax Preparation
+                                    </p>
+                                    <div className="mt-2 flex items-baseline gap-1.5">
+                                        <h3 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+                                            Tailored
+                                        </h3>
+                                        <span className="text-sm font-normal text-muted-foreground">
+                                            /filing
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p className="mt-6 mb-3.5 text-xs font-medium text-muted-foreground">
+                                    Includes
                                 </p>
-                                <h3 className="font-serif text-2xl font-bold text-primary">
-                                    Tax Preparation
-                                </h3>
-                                <p className="text-lg font-semibold text-foreground mt-3">
-                                    Tailored filing
-                                </p>
-                                <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                    Accurate federal and state returns built to maximize deductions and defend your filing.
-                                </p>
-                                <ul className="mt-6 pt-6 border-t border-border/70 space-y-3 text-sm text-foreground">
+                                <ul className="space-y-2.5 text-sm text-foreground">
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>W-2 &amp; 1099 preparation</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>Self-employed deduction review</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>IRS audit defense support</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>Year-round advisor access</span>
                                     </li>
                                 </ul>
@@ -115,86 +120,132 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                             <button
                                 type="button"
                                 onClick={() => onBookClick?.(true)}
-                                className="mt-8 w-full py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
+                                className="mt-10 w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
                             >
                                 Discuss tax filing
                             </button>
                         </div>
 
-                        {/* Card 2: Featured Dark Navy */}
-                        <div className="bg-primary text-primary-foreground rounded-2xl p-7 flex flex-col justify-between shadow-lg">
-                            <div>
-                                <p className="text-xs font-medium text-secondary mb-2">
-                                    Recommended
+                        {/* Card 2: Featured Bottom Mesh Glow */}
+                        <div className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
+                            {/* Brand-tinted atmospheric bottom glow */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-56"
+                            >
+                                <div className="absolute inset-0 bg-gradient-to-t from-secondary/55 via-accent/15 to-transparent" />
+                                <div className="absolute -bottom-10 -left-10 w-56 h-40 rounded-full bg-primary/15 blur-2xl" />
+                                <div className="absolute -bottom-8 left-1/3 w-52 h-36 rounded-full bg-accent/30 blur-2xl" />
+                                <div className="absolute -bottom-10 -right-8 w-56 h-40 rounded-full bg-secondary/75 blur-2xl" />
+                                <svg
+                                    viewBox="0 0 400 180"
+                                    preserveAspectRatio="none"
+                                    className="absolute inset-x-0 bottom-0 w-full h-40 opacity-35 mix-blend-multiply"
+                                >
+                                    <defs>
+                                        <linearGradient id="pneumaFade" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                                            <stop offset="55%" stopColor="#ffffff" stopOpacity="0.65" />
+                                            <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+                                        </linearGradient>
+                                        <mask id="pneumaMask">
+                                            <rect width="400" height="180" fill="url(#pneumaFade)" />
+                                        </mask>
+                                    </defs>
+                                    <g mask="url(#pneumaMask)">
+                                        <polygon points="0,180 0,95 95,140" fill="#00395c" fillOpacity="0.22" />
+                                        <polygon points="0,180 95,140 165,180" fill="#16bd4c" fillOpacity="0.32" />
+                                        <polygon points="95,140 185,105 165,180" fill="#8ff6ae" fillOpacity="0.55" />
+                                        <polygon points="185,105 275,145 165,180" fill="#16bd4c" fillOpacity="0.26" />
+                                        <polygon points="275,145 165,180 315,180" fill="#00395c" fillOpacity="0.16" />
+                                        <polygon points="185,105 320,85 275,145" fill="#8ff6ae" fillOpacity="0.45" />
+                                        <polygon points="320,85 400,120 275,145" fill="#16bd4c" fillOpacity="0.30" />
+                                        <polygon points="275,145 400,120 400,180 315,180" fill="#8ff6ae" fillOpacity="0.55" />
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <div className="relative z-10">
+                                <div className="pb-6 border-b border-border/70">
+                                    <p className="text-sm font-medium text-muted-foreground">
+                                        Complete Tax &amp; Shield
+                                    </p>
+                                    <div className="mt-2 flex items-baseline gap-1.5">
+                                        <h3 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+                                            Integrated
+                                        </h3>
+                                        <span className="text-sm font-normal text-muted-foreground">
+                                            /year-round
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p className="mt-6 mb-3.5 text-xs font-medium text-muted-foreground">
+                                    Everything in Tax Preparation, plus
                                 </p>
-                                <h3 className="font-serif text-2xl font-bold text-white">
-                                    Complete Tax &amp; Shield
-                                </h3>
-                                <p className="text-lg font-semibold text-secondary mt-3">
-                                    Integrated strategy
-                                </p>
-                                <p className="text-sm text-primary-foreground/80 mt-3 leading-relaxed">
-                                    Unified tax planning paired with life, health, and retirement protection under one roof.
-                                </p>
-                                <ul className="mt-6 pt-6 border-t border-white/15 space-y-3 text-sm text-white/90">
+                                <ul className="space-y-2.5 text-sm text-foreground">
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-secondary shrink-0" />
-                                        <span>Everything in Tax Preparation</span>
-                                    </li>
-                                    <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-secondary shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>Life insurance with living benefits</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-secondary shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>ACA health &amp; hospital coverage</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-secondary shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>Retirement &amp; wealth planning</span>
+                                    </li>
+                                    <li className="flex items-center gap-2.5">
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <span>Dedicated bilingual advisor support</span>
                                     </li>
                                 </ul>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => onBookClick?.(true)}
-                                className="mt-8 w-full py-3 bg-white text-primary text-sm font-semibold rounded-lg hover:bg-secondary hover:text-primary transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                                className="relative z-10 mt-10 w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
                             >
                                 Discuss this plan
-                                <ArrowRight className="w-4 h-4" />
                             </button>
                         </div>
 
                         {/* Card 3 */}
-                        <div className="bg-surface border border-border/80 rounded-2xl p-7 flex flex-col justify-between">
+                        <div className="bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
                             <div>
-                                <p className="text-xs font-medium text-muted-foreground mb-2">
-                                    Growth &amp; Compliance
+                                <div className="pb-6 border-b border-border/70">
+                                    <p className="text-sm font-medium text-muted-foreground">
+                                        Business &amp; Immigration
+                                    </p>
+                                    <div className="mt-2 flex items-baseline gap-1.5">
+                                        <h3 className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+                                            Custom
+                                        </h3>
+                                        <span className="text-sm font-normal text-muted-foreground">
+                                            /team
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p className="mt-6 mb-3.5 text-xs font-medium text-muted-foreground">
+                                    Everything in Complete, plus
                                 </p>
-                                <h3 className="font-serif text-2xl font-bold text-primary">
-                                    Business &amp; Immigration
-                                </h3>
-                                <p className="text-lg font-semibold text-foreground mt-3">
-                                    Let&apos;s talk
-                                </p>
-                                <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                    Entity formation, payroll, certified translation, and immigration preparation for growing teams.
-                                </p>
-                                <ul className="mt-6 pt-6 border-t border-border/70 space-y-3 text-sm text-foreground">
+                                <ul className="space-y-2.5 text-sm text-foreground">
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>LLC &amp; corporate incorporation</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>Business payroll &amp; tax planning</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>Document translation &amp; notary</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-4 h-4 text-accent shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
                                         <span>Immigration filing assistance</span>
                                     </li>
                                 </ul>
@@ -202,7 +253,7 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                             <button
                                 type="button"
                                 onClick={() => onBookClick?.(true)}
-                                className="mt-8 w-full py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
+                                className="mt-10 w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
                             >
                                 Discuss business support
                             </button>
