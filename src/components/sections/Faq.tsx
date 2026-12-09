@@ -34,15 +34,15 @@ type FAQProps = {
 
 export default function FAQ({ onConsultClick }: FAQProps) {
     return (
-        <section id="faq" className="py-16 md:py-24 bg-background">
+        <section id="faq" className="py-16 md:py-24 bg-background border-t border-border/70">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                     {/* Left Intro */}
                     <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
                         <p className="text-xs font-medium tracking-wide text-muted-foreground">
                             10 · A few things to know
                         </p>
-                        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary leading-tight text-balance">
+                        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary leading-[1.1] tracking-tight text-balance">
                             Questions, answered.
                         </h2>
                         <p className="text-base text-muted-foreground leading-relaxed">
@@ -52,21 +52,21 @@ export default function FAQ({ onConsultClick }: FAQProps) {
                             <button
                                 type="button"
                                 onClick={() => onConsultClick?.(true)}
-                                className="px-6 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:bg-primary/90 transition-colors cursor-pointer"
+                                className="px-6 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
                             >
                                 Request a Consultation
                             </button>
                         </div>
                     </div>
 
-                    {/* Right Accordion List */}
+                    {/* Right Hairline-Divided Accordion */}
                     <div className="lg:col-span-7">
-                        <Accordion type="single" collapsible className="w-full space-y-3">
+                        <Accordion type="single" collapsible className="w-full divide-y divide-border/80 border-t border-b border-border/80">
                             {faqs.map((faq, index) => (
                                 <AccordionItem
                                     key={index}
                                     value={`item-${index}`}
-                                    className="border border-border/80 rounded-xl px-6 bg-surface/60"
+                                    className="border-none"
                                 >
                                     <AccordionTrigger className="text-left font-medium text-primary hover:no-underline py-5 text-sm sm:text-base cursor-pointer">
                                         {faq.question}

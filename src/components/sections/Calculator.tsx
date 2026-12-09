@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, Check, FileText, MapPin, ShieldCheck, Briefcase, Building2 } from "lucide-react";
+import lobbyPhoto from "@assets/images/img.png";
+import meetingPhoto from "@assets/images/img_2.png";
 
 type CalculatorProps = {
     onDiscussNumbers?: (state: boolean) => void;
@@ -16,7 +18,6 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
     const estimatedTakeHome = Math.max(0, income - estimatedTax);
     const suggestedCoverage = income * 10;
 
-    // 7-bar illustrative quarterly/projection bars driven by real calculator inputs
     const chartMonths = [
         { label: "Gross", value: income, pct: 100, highlight: false },
         { label: "Deduct", value: deductions, pct: Math.min(100, Math.max(12, Math.round((deductions / income) * 100))), highlight: false },
@@ -26,75 +27,62 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
         { label: "Shield", value: Math.round(suggestedCoverage / 12), pct: 76, highlight: true },
     ];
 
-    const processSteps = [
-        {
-            num: "01",
-            title: "Start with a consultation",
-            description: "We review your prior returns, current insurance coverage, and income goals to spot missed savings.",
-            footer: "Discovery",
-        },
-        {
-            num: "02",
-            title: "Agree a clear plan",
-            description: "Transparent scope, accurate filings, and tailored life, health, or business coverage with zero guesswork.",
-            footer: "Strategy",
-        },
-        {
-            num: "03",
-            title: "Move forward protected",
-            description: "Ongoing tax planning, full IRS representation, and annual policy checkups as your life or business grows.",
-            footer: "Ongoing support",
-        },
-    ];
-
     return (
-        <section id="approach" className="py-12 md:py-16">
+        <section id="approach" className="py-16 md:py-24 bg-background border-t border-border/70">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-primary text-primary-foreground rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-10 lg:p-16">
-                    {/* Section 04: Clarity in Practice + Interactive Estimator Card */}
-                    <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                        {/* Left Editorial Copy */}
-                        <div className="lg:col-span-5 space-y-6">
-                            <p className="text-xs font-medium tracking-wide text-secondary">
-                                04 · Clarity in practice
-                            </p>
-                            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight text-balance">
-                                From tax detail to real financial direction.
-                            </h2>
-                            <p className="text-primary-foreground/80 text-base leading-relaxed">
-                                Bring your tax estimate and protection needs into focus before you file, then partner with an advisor to optimize every dollar.
-                            </p>
+                {/* Section 04: Clarity in Practice + Framed Interactive Estimator */}
+                <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    {/* Left Editorial Copy */}
+                    <div className="lg:col-span-5 space-y-6">
+                        <p className="text-xs font-medium tracking-wide text-muted-foreground">
+                            04 · Clarity in practice
+                        </p>
+                        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary leading-[1.1] tracking-tight text-balance">
+                            From tax detail to real financial direction.
+                        </h2>
+                        <p className="text-muted-foreground text-base leading-relaxed">
+                            Bring your tax estimate and protection needs into focus before you file, then partner with an advisor to optimize every dollar.
+                        </p>
 
-                            <div className="space-y-4 pt-2 border-t border-white/15">
-                                <div>
-                                    <h3 className="text-sm font-semibold text-white">One connected view.</h3>
-                                    <p className="text-sm text-primary-foreground/75 mt-0.5">
-                                        Taxable income, deductions, and life coverage calculated together.
-                                    </p>
-                                </div>
-                                <div>
-                                    <h3 className="text-sm font-semibold text-white">A considered next step.</h3>
-                                    <p className="text-sm text-primary-foreground/75 mt-0.5">
-                                        Practical planning figures you can bring straight into your strategy session.
-                                    </p>
-                                </div>
+                        <div className="divide-y divide-border/80 border-t border-b border-border/80">
+                            <div className="py-4">
+                                <h3 className="text-sm font-semibold text-primary">One connected view.</h3>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                    Taxable income, deductions, and life coverage calculated together.
+                                </p>
                             </div>
-
-                            <div className="pt-2">
-                                <button
-                                    type="button"
-                                    onClick={() => onDiscussNumbers?.(true)}
-                                    className="px-6 py-3 bg-white text-primary text-sm font-semibold rounded-full hover:bg-secondary hover:text-primary transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
-                                >
-                                    Let&apos;s talk about your numbers
-                                    <ArrowRight className="w-4 h-4" />
-                                </button>
+                            <div className="py-4">
+                                <h3 className="text-sm font-semibold text-primary">A considered next step.</h3>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                    Practical planning figures you can bring straight into your strategy session.
+                                </p>
                             </div>
                         </div>
 
-                        {/* Right Interactive Snapshot Card */}
-                        <div className="lg:col-span-7">
-                            <div className="bg-background text-foreground rounded-2xl p-6 sm:p-8 shadow-xl border border-white/10">
+                        <div className="pt-2 flex flex-wrap items-center gap-5">
+                            <button
+                                type="button"
+                                onClick={() => onDiscussNumbers?.(true)}
+                                className="px-6 py-3 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                            >
+                                Let&apos;s talk about your numbers
+                                <ArrowRight className="w-4 h-4" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => onDiscussNumbers?.(true)}
+                                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 hover:text-accent transition-colors cursor-pointer"
+                            >
+                                Book strategy review
+                                <ArrowUpRight className="w-4 h-4" />
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Right Framed Interactive Snapshot Card */}
+                    <div className="lg:col-span-7">
+                        <div className="rounded-2xl overflow-hidden bg-gradient-to-br from-[#00395c] via-[#074d6e] to-[#0f6b56] p-5 sm:p-8 lg:p-10 shadow-sm">
+                            <div className="bg-background text-foreground rounded-xl p-6 sm:p-8 shadow-2xl border border-black/5">
                                 {/* Card Top Header */}
                                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-border/70">
                                     <div>
@@ -134,7 +122,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                                 {/* Primary Metrics Row */}
                                 <div className="pt-6 pb-6">
                                     <p className="text-xs text-muted-foreground">Estimated annual tax liability</p>
-                                    <p className="text-4xl sm:text-5xl font-serif font-bold text-primary tabular-nums mt-1">
+                                    <p className="text-4xl sm:text-5xl font-sans font-bold text-primary tabular-nums mt-1">
                                         ${estimatedTax.toLocaleString()}
                                     </p>
 
@@ -227,48 +215,208 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    {/* Section 05: How We Work */}
-                    <div className="mt-16 pt-14 border-t border-white/15">
-                        <p className="text-xs font-medium tracking-wide text-secondary mb-4">
+                {/* Section 05: How We Work (4-Card Visual Step Grid) */}
+                <div className="mt-20 pt-16 border-t border-border/70">
+                        <p className="text-xs font-medium tracking-wide text-muted-foreground mb-3">
                             05 · How we work
                         </p>
-                        <div className="grid md:grid-cols-12 gap-6 items-end mb-10">
-                            <h2 className="md:col-span-6 font-serif text-3xl sm:text-4xl font-bold text-white leading-tight text-balance">
+                        <div className="grid md:grid-cols-12 gap-6 items-end mb-12">
+                            <h2 className="md:col-span-6 font-serif text-3xl sm:text-4xl font-bold text-primary leading-[1.1] tracking-tight text-balance">
                                 From first hello to forward momentum.
                             </h2>
-                            <p className="md:col-span-6 text-primary-foreground/75 text-base leading-relaxed">
+                            <p className="md:col-span-6 text-muted-foreground text-base leading-relaxed">
                                 A clear, reliable process that turns annual tax preparation and insurance decisions into lasting peace of mind.
                             </p>
                         </div>
 
-                        <div className="grid md:grid-cols-3 gap-5">
-                            {processSteps.map((step) => (
-                                <div
-                                    key={step.num}
-                                    className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[220px]"
-                                >
-                                    <div>
-                                        <div className="flex items-center justify-between mb-6">
-                                            <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-xs font-semibold text-secondary tabular-nums">
-                                                {step.num}
-                                            </span>
-                                            <span className="font-serif text-2xl font-bold text-white/30 tabular-nums">
-                                                {step.num}
-                                            </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        {/* Step 1: Consultation Confirmed Photo + Frosted Toast */}
+                        <div className="group">
+                            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border/70 bg-muted">
+                                <img
+                                    src={lobbyPhoto}
+                                    alt="Pneuma & DoctorTax office lobby"
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                                />
+                                <div className="absolute inset-0 bg-black/25" />
+                                <span className="absolute top-3.5 left-3.5 w-7 h-7 rounded-md bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center justify-center tabular-nums">
+                                    1
+                                </span>
+                                <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-[#002840]/80 backdrop-blur-md border border-white/20 rounded-xl p-3.5 text-white shadow-xl">
+                                    <div className="flex items-start justify-between gap-2.5">
+                                        <div className="flex items-center gap-2.5 min-w-0">
+                                            <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                                                <MapPin className="w-4 h-4 text-secondary" />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold leading-snug truncate">
+                                                    Consultation confirmed
+                                                </p>
+                                                <p className="text-[11px] text-white/75 truncate mt-0.5">
+                                                    Fri, 10:00 AM · North Miami Beach
+                                                </p>
+                                            </div>
                                         </div>
-                                        <h3 className="font-serif text-xl font-bold text-white mb-2">
-                                            {step.title}
-                                        </h3>
-                                        <p className="text-sm text-primary-foreground/75 leading-relaxed">
-                                            {step.description}
-                                        </p>
+                                        <span className="w-5 h-5 rounded-full bg-secondary/25 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+                                            <Check className="w-3 h-3" />
+                                        </span>
                                     </div>
-                                    <p className="text-xs font-medium text-secondary mt-6 pt-4 border-t border-white/10">
-                                        {step.footer}
-                                    </p>
                                 </div>
-                            ))}
+                            </div>
+                            <h3 className="font-sans text-base sm:text-lg font-semibold text-primary mt-4">
+                                Book your review
+                            </h3>
+                            <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                                One simple consultation to review prior returns, coverage, and business goals.
+                            </p>
+                        </div>
+
+                        {/* Step 2: Light Surface + Crisp Portal Snapshot Card */}
+                        <div className="group">
+                            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border/70 bg-surface pt-10 px-5 flex items-end justify-center">
+                                <span className="absolute top-3.5 left-3.5 w-7 h-7 rounded-md bg-primary/15 text-primary text-xs font-semibold flex items-center justify-center tabular-nums">
+                                    2
+                                </span>
+                                <div className="w-full h-full bg-background rounded-t-2xl border border-b-0 border-border/80 shadow-lg p-4 flex flex-col justify-between">
+                                    <div>
+                                        <div className="flex items-center justify-between text-[10px] text-muted-foreground mb-2">
+                                            <span className="font-semibold text-primary">Pneuma Portal</span>
+                                            <span className="tabular-nums">2026 Review</span>
+                                        </div>
+                                        <p className="text-sm font-bold text-primary">Your Return &amp; Coverage</p>
+                                        <p className="text-[11px] text-muted-foreground mb-3">4 key areas audited</p>
+                                        <div className="space-y-2 text-[11px]">
+                                            {[
+                                                { code: "A", label: "Tax Deductions", note: "Optimized", good: true },
+                                                { code: "A", label: "Entity Structure", note: "Compliant", good: true },
+                                                { code: "B", label: "Life & Health", note: "Review", good: false },
+                                                { code: "A", label: "IRS Standing", note: "Clear", good: true },
+                                            ].map((row) => (
+                                                <div key={row.label} className="flex items-center justify-between py-1 border-b border-border/50 last:border-0">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className={`w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center ${row.good ? "bg-secondary/40 text-primary" : "bg-muted text-muted-foreground"}`}>
+                                                            {row.code}
+                                                        </span>
+                                                        <span className="font-medium text-primary">{row.label}</span>
+                                                    </div>
+                                                    <span className="text-[10px] text-muted-foreground">{row.note}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div className="pt-2 border-t border-border/60 flex items-center justify-between">
+                                        <div>
+                                            <p className="text-sm font-bold text-primary tabular-nums">$4,280</p>
+                                            <p className="text-[9px] text-muted-foreground">Est. tax savings</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-sm font-bold text-accent tabular-nums">100%</p>
+                                            <p className="text-[9px] text-muted-foreground">Audit ready</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3 className="font-sans text-base sm:text-lg font-semibold text-primary mt-4">
+                                Findings explained
+                            </h3>
+                            <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                                Get a plain-English picture of your tax standing and policy gaps in one place.
+                            </p>
+                        </div>
+
+                        {/* Step 3: Meeting Photo + Dark Glass Action List */}
+                        <div className="group">
+                            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border/70 bg-muted">
+                                <img
+                                    src={meetingPhoto}
+                                    alt="Advisors preparing client tax strategy"
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                                />
+                                <div className="absolute inset-0 bg-[#002238]/45" />
+                                <span className="absolute top-3.5 left-3.5 w-7 h-7 rounded-md bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center justify-center tabular-nums">
+                                    3
+                                </span>
+                                <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-[#002840]/85 backdrop-blur-md border border-white/15 rounded-xl p-3.5 text-white shadow-xl space-y-2.5">
+                                    <p className="text-[11px] font-semibold text-secondary pb-1.5 border-b border-white/10">
+                                        Priority strategy plan
+                                    </p>
+                                    {[
+                                        { icon: FileText, title: "Capture missed credits", sub: "Lowers effective tax rate" },
+                                        { icon: Building2, title: "Align S-Corp payroll", sub: "Reduces self-employment tax" },
+                                        { icon: ShieldCheck, title: "Lock living benefits", sub: "Protects household income" },
+                                    ].map((item) => (
+                                        <div key={item.title} className="flex items-center gap-2.5">
+                                            <div className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center shrink-0">
+                                                <item.icon className="w-3.5 h-3.5 text-secondary" />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="text-[11px] font-medium leading-tight truncate">{item.title}</p>
+                                                <p className="text-[10px] text-white/65 truncate">{item.sub}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            <h3 className="font-sans text-base sm:text-lg font-semibold text-primary mt-4">
+                                Build your plan
+                            </h3>
+                            <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                                Enrolled Agents and licensed specialists tailor filings and coverage around your goals.
+                            </p>
+                        </div>
+
+                        {/* Step 4: Navy-to-Emerald Atmospheric Card + Service Hub */}
+                        <div className="group">
+                            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border/70 bg-gradient-to-br from-[#00395c] via-[#074d6e] to-[#0f6b56] pt-10 px-5 flex items-end justify-center">
+                                <span className="absolute top-3.5 left-3.5 w-7 h-7 rounded-md bg-black/30 backdrop-blur-sm text-white text-xs font-semibold flex items-center justify-center tabular-nums">
+                                    4
+                                </span>
+                                <div className="w-full h-full bg-background rounded-t-2xl shadow-xl p-4 flex flex-col justify-between">
+                                    <div>
+                                        <p className="text-xs font-serif font-bold text-primary mb-3">
+                                            Pneuma &amp; DoctorTax
+                                        </p>
+                                        <p className="text-[10px] font-medium text-muted-foreground mb-2">
+                                            Year-round support
+                                        </p>
+                                        <div className="grid grid-cols-2 gap-2">
+                                            {[
+                                                { icon: FileText, label: "Tax Filing" },
+                                                { icon: ShieldCheck, label: "Audit Defense" },
+                                                { icon: CalendarCheck, label: "Life & Health" },
+                                                { icon: Briefcase, label: "Payroll & LLC" },
+                                            ].map((tile) => (
+                                                <div
+                                                    key={tile.label}
+                                                    className="bg-surface border border-border/60 rounded-lg p-2.5 flex flex-col items-start gap-1.5"
+                                                >
+                                                    <tile.icon className="w-4 h-4 text-primary" />
+                                                    <span className="text-[10px] font-medium text-primary leading-tight">
+                                                        {tile.label}
+                                                    </span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => onDiscussNumbers?.(true)}
+                                        className="w-full py-2 bg-primary text-primary-foreground text-[11px] font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
+                                    >
+                                        Start your plan
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 className="font-sans text-base sm:text-lg font-semibold text-primary mt-4">
+                                Stay protected all year
+                            </h3>
+                            <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                                Access audit defense, policy updates, and quarterly advisory whenever you need it.
+                            </p>
                         </div>
                     </div>
                 </div>

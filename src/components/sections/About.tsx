@@ -1,5 +1,5 @@
 import teamPhoto from "@assets/images/img_1.png";
-import { ArrowRight, CheckCircle2, FileCheck2, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, FileCheck2, ShieldCheck } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 interface AboutSectionProps {
@@ -26,24 +26,24 @@ export default function About({ isContactSpecialistClick }: AboutSectionProps) {
     ];
 
     return (
-        <section id="about" className="py-12 md:py-20">
+        <section id="about" className="py-16 md:py-24 border-t border-border/70 bg-background">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+                <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
                     {/* Left Photo Card */}
                     <div className="lg:col-span-5">
-                        <div className="relative h-full min-h-[380px] rounded-2xl overflow-hidden bg-muted">
+                        <div className="relative h-full min-h-[380px] rounded-2xl overflow-hidden bg-muted border border-border/70">
                             <img
                                 src={teamPhoto}
                                 alt="Pneuma & DoctorTax advisory team collaborating with clients"
                                 referrerPolicy="no-referrer"
                                 className="w-full h-full object-cover"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                            <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 bg-primary/95 backdrop-blur-sm text-white rounded-xl p-5 border border-white/10">
-                                <p className="font-serif font-bold text-lg leading-snug">
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                            <div className="absolute bottom-5 left-5 right-5 bg-background/95 backdrop-blur-sm text-foreground rounded-xl p-5 border border-border">
+                                <p className="font-serif font-bold text-base text-primary leading-snug">
                                     Built around your family &amp; business.
                                 </p>
-                                <p className="text-xs text-white/75 mt-1">
+                                <p className="text-xs text-muted-foreground mt-1">
                                     A family-owned agency with personal attention, from day one.
                                 </p>
                             </div>
@@ -52,10 +52,10 @@ export default function About({ isContactSpecialistClick }: AboutSectionProps) {
 
                     {/* Right Content */}
                     <div className="lg:col-span-7 flex flex-col justify-center">
-                        <p className="text-xs font-medium tracking-wide text-muted-foreground mb-4">
+                        <p className="text-xs font-medium tracking-wide text-muted-foreground mb-3">
                             03 · The people behind the numbers
                         </p>
-                        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary leading-tight text-balance mb-4">
+                        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-primary leading-[1.1] tracking-tight text-balance mb-4">
                             More than tax prep. A partner in your corner.
                         </h2>
                         <p className="text-base text-muted-foreground leading-relaxed mb-8 max-w-2xl">
@@ -64,18 +64,14 @@ export default function About({ isContactSpecialistClick }: AboutSectionProps) {
 
                         <div className="divide-y divide-border/80 border-t border-b border-border/80">
                             {pillars.map((pillar, idx) => (
-                                <div key={idx} className="py-4 flex items-start gap-4">
-                                    <div className="w-9 h-9 rounded-lg bg-surface border border-border/70 flex items-center justify-center text-primary shrink-0 mt-0.5">
-                                        <pillar.icon className="w-4 h-4" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-semibold text-sm sm:text-base text-primary">
-                                            {pillar.title}
-                                        </h3>
-                                        <p className="text-sm text-muted-foreground mt-0.5">
-                                            {pillar.description}
-                                        </p>
-                                    </div>
+                                <div key={idx} className="py-5">
+                                    <pillar.icon className="w-4 h-4 text-primary mb-2.5" />
+                                    <h3 className="font-sans font-semibold text-sm sm:text-base text-primary">
+                                        {pillar.title}
+                                    </h3>
+                                    <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                                        {pillar.description}
+                                    </p>
                                 </div>
                             ))}
                         </div>
@@ -83,10 +79,10 @@ export default function About({ isContactSpecialistClick }: AboutSectionProps) {
                         <div className="mt-7 flex flex-wrap items-center gap-6">
                             <Link
                                 to="/about"
-                                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+                                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 hover:text-accent transition-colors"
                             >
                                 Meet our firm
-                                <ArrowRight className="w-4 h-4" />
+                                <ArrowUpRight className="w-4 h-4" />
                             </Link>
                             <button
                                 type="button"

@@ -6,8 +6,8 @@ export default function Contact() {
     const [state, handleSubmit] = useForm("mlgvawgo");
 
     return (
-        <section id="contact" className="pt-8 bg-background">
-            <div className="bg-primary text-primary-foreground rounded-t-[2rem] md:rounded-t-[2.5rem] py-16 md:py-20">
+        <section id="contact" className="pt-4 bg-background">
+            <div className="bg-primary text-primary-foreground rounded-t-3xl py-16 md:py-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid lg:grid-cols-12 gap-12 items-start">
                         {/* Left Column */}
@@ -16,7 +16,7 @@ export default function Contact() {
                                 <p className="text-xs font-medium tracking-wide text-secondary">
                                     11 · Let&apos;s start a conversation
                                 </p>
-                                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight text-balance">
+                                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-[1.1] tracking-tight text-balance">
                                     Your next chapter starts with clarity.
                                 </h2>
                                 <p className="text-primary-foreground/80 text-base leading-relaxed">
@@ -79,7 +79,7 @@ export default function Contact() {
                                                     type="text"
                                                     required
                                                     placeholder="Full name"
-                                                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
+                                                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
                                                 />
                                                 <ValidationError prefix="Name" field="name" errors={state.errors} />
                                             </div>
@@ -93,7 +93,7 @@ export default function Contact() {
                                                     type="email"
                                                     required
                                                     placeholder="you@example.com"
-                                                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
+                                                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
                                                 />
                                                 <ValidationError prefix="Email" field="email" errors={state.errors} />
                                             </div>
@@ -109,7 +109,7 @@ export default function Contact() {
                                                     name="phone"
                                                     type="tel"
                                                     placeholder="(305) 555-0123"
-                                                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
+                                                    className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors"
                                                 />
                                                 <ValidationError prefix="Phone" field="phone" errors={state.errors} />
                                             </div>
@@ -120,7 +120,7 @@ export default function Contact() {
                                                 <select
                                                     id="contact-service"
                                                     name="service"
-                                                    className="w-full px-4 py-3 rounded-xl bg-primary border border-white/15 text-sm text-white focus:outline-none focus:border-secondary transition-colors"
+                                                    className="w-full px-4 py-3 rounded-lg bg-primary border border-white/15 text-sm text-white focus:outline-none focus:border-secondary transition-colors"
                                                 >
                                                     <option value="">Select a service...</option>
                                                     <option value="Tax Preparation">Tax Preparation &amp; Planning</option>
@@ -142,7 +142,7 @@ export default function Contact() {
                                                 rows={4}
                                                 required
                                                 placeholder="Tell us a bit about what you're looking for..."
-                                                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors resize-none"
+                                                className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-secondary transition-colors resize-none"
                                             />
                                             <ValidationError prefix="Message" field="message" errors={state.errors} />
                                         </div>
@@ -154,7 +154,7 @@ export default function Contact() {
                                             <button
                                                 type="submit"
                                                 disabled={state.submitting}
-                                                className="w-full py-3.5 px-6 bg-white text-primary text-sm font-semibold rounded-full hover:bg-secondary hover:text-primary transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                                                className="w-full py-3.5 px-6 bg-white text-primary text-sm font-semibold rounded-lg hover:bg-secondary hover:text-primary transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                                             >
                                                 {state.submitting ? "Sending request..." : "Send consultation request"}
                                                 <ArrowRight className="w-4 h-4" />

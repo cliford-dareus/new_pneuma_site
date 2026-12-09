@@ -28,10 +28,10 @@ export default function Navbar({ isConsultNowClick, isScrolled }: NavbarProps) {
 
     return (
         <header
-            className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+            className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
                 isScrolled
-                    ? "bg-background/95 backdrop-blur-md border-b border-border/80"
-                    : "bg-background/90 backdrop-blur-sm border-b border-transparent"
+                    ? "bg-background/95 backdrop-blur-md border-border/80"
+                    : "bg-background/95 backdrop-blur-sm border-border/50"
             }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
@@ -82,7 +82,7 @@ export default function Navbar({ isConsultNowClick, isScrolled }: NavbarProps) {
                     <button
                         type="button"
                         onClick={handleConsultClick}
-                        className="hidden md:inline-flex items-center justify-center px-5 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="hidden md:inline-flex items-center justify-center px-5 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                         Request a Consultation
                     </button>
