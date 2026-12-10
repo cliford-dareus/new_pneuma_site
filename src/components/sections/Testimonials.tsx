@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import {useState} from "react";
+import {ArrowRight, Check, ChevronLeft, ChevronRight} from "lucide-react";
+import {Link} from "@tanstack/react-router";
 import clientStoryPhoto from "@assets/images/client_story_owner_1796677992236.jpg";
 import advisorTaxPhoto from "@assets/images/advisor_tax_director_1796677992009.jpg";
 import advisorInsurancePhoto from "@assets/images/advisor_insurance_lead_1796677992472.jpg";
@@ -39,7 +39,7 @@ const clientStories = [
     },
 ];
 
-export default function Testimonials({ onBookClick }: TestimonialsProps) {
+export default function Testimonials({onBookClick}: TestimonialsProps) {
     const [activeStory, setActiveStory] = useState(0);
     const currentStory = clientStories[activeStory];
 
@@ -100,13 +100,15 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                             Big ambitions. The right protection.
                         </h2>
                         <p className="md:col-span-6 text-muted-foreground text-base leading-relaxed">
-                            Choose the tax, insurance, or business support you need today, with room to grow as your household or company expands.
+                            Choose the tax, insurance, or business support you need today, with room to grow as your
+                            household or company expands.
                         </p>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-6 items-stretch">
                         {/* Card 1 */}
-                        <div className="bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
+                        <div
+                            className="bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
                             <div>
                                 <div className="pb-6 border-b border-border/70">
                                     <p className="text-sm font-medium text-muted-foreground">
@@ -127,19 +129,19 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                 </p>
                                 <ul className="space-y-2.5 text-sm text-foreground">
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>W-2 &amp; 1099 preparation</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Self-employed deduction review</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>IRS audit defense support</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Year-round advisor access</span>
                                     </li>
                                 </ul>
@@ -154,16 +156,21 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                         </div>
 
                         {/* Card 2: Featured Bottom Mesh Glow */}
-                        <div className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
+                        <div
+                            className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
                             {/* Brand-tinted atmospheric bottom glow */}
                             <div
                                 aria-hidden="true"
                                 className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-56"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-t from-secondary/55 via-accent/15 to-transparent" />
-                                <div className="absolute -bottom-10 -left-10 w-56 h-40 rounded-full bg-primary/15 blur-2xl" />
-                                <div className="absolute -bottom-8 left-1/3 w-52 h-36 rounded-full bg-accent/30 blur-2xl" />
-                                <div className="absolute -bottom-10 -right-8 w-56 h-40 rounded-full bg-secondary/75 blur-2xl" />
+                                <div
+                                    className="absolute inset-0 bg-gradient-to-t from-secondary/55 via-accent/15 to-transparent"/>
+                                <div
+                                    className="absolute -bottom-10 -left-10 w-56 h-40 rounded-full bg-primary/15 blur-2xl"/>
+                                <div
+                                    className="absolute -bottom-8 left-1/3 w-52 h-36 rounded-full bg-accent/30 blur-2xl"/>
+                                <div
+                                    className="absolute -bottom-10 -right-8 w-56 h-40 rounded-full bg-secondary/75 blur-2xl"/>
                                 <svg
                                     viewBox="0 0 400 180"
                                     preserveAspectRatio="none"
@@ -171,23 +178,24 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                 >
                                     <defs>
                                         <linearGradient id="pneumaFade" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-                                            <stop offset="55%" stopColor="#ffffff" stopOpacity="0.65" />
-                                            <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+                                            <stop offset="0%" stopColor="#ffffff" stopOpacity="0"/>
+                                            <stop offset="55%" stopColor="#ffffff" stopOpacity="0.65"/>
+                                            <stop offset="100%" stopColor="#ffffff" stopOpacity="1"/>
                                         </linearGradient>
                                         <mask id="pneumaMask">
-                                            <rect width="400" height="180" fill="url(#pneumaFade)" />
+                                            <rect width="400" height="180" fill="url(#pneumaFade)"/>
                                         </mask>
                                     </defs>
                                     <g mask="url(#pneumaMask)">
-                                        <polygon points="0,180 0,95 95,140" fill="#00395c" fillOpacity="0.22" />
-                                        <polygon points="0,180 95,140 165,180" fill="#16bd4c" fillOpacity="0.32" />
-                                        <polygon points="95,140 185,105 165,180" fill="#8ff6ae" fillOpacity="0.55" />
-                                        <polygon points="185,105 275,145 165,180" fill="#16bd4c" fillOpacity="0.26" />
-                                        <polygon points="275,145 165,180 315,180" fill="#00395c" fillOpacity="0.16" />
-                                        <polygon points="185,105 320,85 275,145" fill="#8ff6ae" fillOpacity="0.45" />
-                                        <polygon points="320,85 400,120 275,145" fill="#16bd4c" fillOpacity="0.30" />
-                                        <polygon points="275,145 400,120 400,180 315,180" fill="#8ff6ae" fillOpacity="0.55" />
+                                        <polygon points="0,180 0,95 95,140" fill="#00395c" fillOpacity="0.22"/>
+                                        <polygon points="0,180 95,140 165,180" fill="#16bd4c" fillOpacity="0.32"/>
+                                        <polygon points="95,140 185,105 165,180" fill="#8ff6ae" fillOpacity="0.55"/>
+                                        <polygon points="185,105 275,145 165,180" fill="#16bd4c" fillOpacity="0.26"/>
+                                        <polygon points="275,145 165,180 315,180" fill="#00395c" fillOpacity="0.16"/>
+                                        <polygon points="185,105 320,85 275,145" fill="#8ff6ae" fillOpacity="0.45"/>
+                                        <polygon points="320,85 400,120 275,145" fill="#16bd4c" fillOpacity="0.30"/>
+                                        <polygon points="275,145 400,120 400,180 315,180" fill="#8ff6ae"
+                                                 fillOpacity="0.55"/>
                                     </g>
                                 </svg>
                             </div>
@@ -212,19 +220,19 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                 </p>
                                 <ul className="space-y-2.5 text-sm text-foreground">
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Life insurance with living benefits</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>ACA health &amp; hospital coverage</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Retirement &amp; wealth planning</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Dedicated bilingual advisor support</span>
                                     </li>
                                 </ul>
@@ -239,7 +247,8 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                         </div>
 
                         {/* Card 3 */}
-                        <div className="bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
+                        <div
+                            className="bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 min-h-[400px] flex flex-col justify-between">
                             <div>
                                 <div className="pb-6 border-b border-border/70">
                                     <p className="text-sm font-medium text-muted-foreground">
@@ -260,19 +269,19 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                 </p>
                                 <ul className="space-y-2.5 text-sm text-foreground">
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>LLC &amp; corporate incorporation</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Business payroll &amp; tax planning</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Document translation &amp; notary</span>
                                     </li>
                                     <li className="flex items-center gap-2.5">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>Immigration filing assistance</span>
                                     </li>
                                 </ul>
@@ -300,14 +309,16 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                             More time for what matters.
                         </h2>
                         <p className="md:col-span-6 text-muted-foreground text-base leading-relaxed">
-                            When your returns, business filings, and insurance policies are in steady hands, you can put your energy where it belongs.
+                            When your returns, business filings, and insurance policies are in steady hands, you can put
+                            your energy where it belongs.
                         </p>
                     </div>
 
                     <div className="grid lg:grid-cols-12 gap-6 items-stretch">
                         {/* Left Photo Frame with Midnight-Navy + Halftone bridge */}
                         <div className="lg:col-span-7">
-                            <div className="relative rounded-2xl overflow-hidden aspect-[4/3] lg:h-full lg:aspect-auto min-h-[300px] bg-[#021624] border border-border/70">
+                            <div
+                                className="relative rounded-2xl overflow-hidden aspect-[4/3] lg:h-full lg:aspect-auto min-h-[300px] bg-[#021624] border border-border/70">
                                 <img
                                     src={clientStoryPhoto}
                                     alt="Small business owner supported by Pneuma & DoctorTax"
@@ -329,12 +340,13 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                             height="5"
                                             patternUnits="userSpaceOnUse"
                                         >
-                                            <circle cx="1.5" cy="1.5" r="0.9" fill="#021624" />
+                                            <circle cx="1.5" cy="1.5" r="0.9" fill="#021624"/>
                                         </pattern>
                                     </defs>
-                                    <rect width="100%" height="100%" fill="url(#storyHalftone)" />
+                                    <rect width="100%" height="100%" fill="url(#storyHalftone)"/>
                                 </svg>
-                                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
+                                <div
+                                    className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
                                     <span className="text-xs font-medium tracking-wide text-secondary">
                                         {currentStory.label}
                                     </span>
@@ -347,14 +359,18 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
 
                         {/* Right Story Card matching Support that fits & Advisory team */}
                         <div className="lg:col-span-5">
-                            <div className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 h-full flex flex-col justify-between">
+                            <div
+                                className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 h-full flex flex-col justify-between">
                                 <div
                                     aria-hidden="true"
                                     className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-44"
                                 >
-                                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 via-accent/15 to-transparent" />
-                                    <div className="absolute -bottom-10 -left-8 w-48 h-32 rounded-full bg-primary/15 blur-2xl" />
-                                    <div className="absolute -bottom-8 right-0 w-52 h-36 rounded-full bg-secondary/65 blur-2xl" />
+                                    <div
+                                        className="absolute inset-0 bg-gradient-to-t from-secondary/40 via-accent/15 to-transparent"/>
+                                    <div
+                                        className="absolute -bottom-10 -left-8 w-48 h-32 rounded-full bg-primary/15 blur-2xl"/>
+                                    <div
+                                        className="absolute -bottom-8 right-0 w-52 h-36 rounded-full bg-secondary/65 blur-2xl"/>
                                 </div>
 
                                 <div className="relative z-10">
@@ -370,17 +386,19 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                         </p>
                                     </div>
 
-                                    <blockquote className="mt-6 font-serif text-xl sm:text-[22px] text-primary leading-snug italic">
+                                    <blockquote
+                                        className="mt-6 font-serif text-xl sm:text-[22px] text-primary leading-snug italic">
                                         &ldquo;{currentStory.quote}&rdquo;
                                     </blockquote>
 
                                     <div className="mt-5 flex items-center gap-2.5 text-xs sm:text-sm text-foreground">
-                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                         <span>{currentStory.outcome}</span>
                                     </div>
                                 </div>
 
-                                <div className="relative z-10 mt-8 pt-5 border-t border-border/60 flex items-center justify-between gap-4">
+                                <div
+                                    className="relative z-10 mt-8 pt-5 border-t border-border/60 flex items-center justify-between gap-4">
                                     <button
                                         type="button"
                                         onClick={() => onBookClick?.(true)}
@@ -396,7 +414,7 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                             aria-label="Previous client story"
                                             className="w-8 h-8 rounded-lg border border-border/80 bg-background/90 flex items-center justify-center text-primary hover:border-primary/40 transition-colors cursor-pointer"
                                         >
-                                            <ChevronLeft className="w-4 h-4" />
+                                            <ChevronLeft className="w-4 h-4"/>
                                         </button>
                                         <button
                                             type="button"
@@ -404,7 +422,7 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                             aria-label="Next client story"
                                             className="w-8 h-8 rounded-lg border border-border/80 bg-background/90 flex items-center justify-center text-primary hover:border-primary/40 transition-colors cursor-pointer"
                                         >
-                                            <ChevronRight className="w-4 h-4" />
+                                            <ChevronRight className="w-4 h-4"/>
                                         </button>
                                     </div>
                                 </div>
@@ -425,7 +443,8 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                             Good with numbers. Better with people.
                         </h2>
                         <p className="md:col-span-6 text-muted-foreground text-base leading-relaxed">
-                            Meet the Enrolled Agents, insurance specialists, and bilingual advisors bringing experience and care to your plan.
+                            Meet the Enrolled Agents, insurance specialists, and bilingual advisors bringing experience
+                            and care to your plan.
                         </p>
                     </div>
 
@@ -433,53 +452,57 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                         {advisors.map((advisor, idx) => (
                             <div
                                 key={advisor.name}
-                                className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-6 sm:p-7 flex flex-col justify-between group"
+                                className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl flex flex-col justify-between group"
                             >
                                 {advisor.featured && (
                                     <div
                                         aria-hidden="true"
                                         className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-44"
                                     >
-                                        <div className="absolute inset-0 bg-gradient-to-t from-secondary/45 via-accent/15 to-transparent" />
-                                        <div className="absolute -bottom-10 -left-8 w-48 h-32 rounded-full bg-primary/15 blur-2xl" />
-                                        <div className="absolute -bottom-8 right-0 w-52 h-36 rounded-full bg-secondary/70 blur-2xl" />
+                                        <div
+                                            className="absolute inset-0 bg-gradient-to-t from-secondary/45 via-accent/15 to-transparent"/>
+                                        <div
+                                            className="absolute -bottom-10 -left-8 w-48 h-32 rounded-full bg-primary/15 blur-2xl"/>
+                                        <div
+                                            className="absolute -bottom-8 right-0 w-52 h-36 rounded-full bg-secondary/70 blur-2xl"/>
                                     </div>
                                 )}
 
-                                <div className="relative z-10">
-                                    {/* Portrait framed with Midnight-Navy + Halftone bridge */}
-                                    <div className="relative rounded-xl overflow-hidden aspect-[4/4.2] bg-[#021624] border border-border/60 mb-6">
-                                        <img
-                                            src={advisor.image}
-                                            alt={`${advisor.name} — ${advisor.role}`}
-                                            referrerPolicy="no-referrer"
-                                            className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-                                        />
-                                        <div
-                                            aria-hidden="true"
-                                            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#021624]/85 via-[#021624]/30 to-transparent"
-                                        />
-                                        <svg
-                                            aria-hidden="true"
-                                            className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-16 opacity-45"
-                                        >
-                                            <defs>
-                                                <pattern
-                                                    id={`advisorHalftone-${idx}`}
-                                                    width="5"
-                                                    height="5"
-                                                    patternUnits="userSpaceOnUse"
-                                                >
-                                                    <circle cx="1.5" cy="1.5" r="0.9" fill="#021624" />
-                                                </pattern>
-                                            </defs>
-                                            <rect width="100%" height="100%" fill={`url(#advisorHalftone-${idx})`} />
-                                        </svg>
-                                        <span className="absolute bottom-3 left-3.5 text-[11px] font-medium tracking-wide text-secondary">
+                                {/* Portrait framed with Midnight-Navy + Halftone bridge */}
+                                <div className="relative rounded-xl overflow-hidden aspect-[4/4.2] mb-6">
+                                    <img
+                                        src={advisor.image}
+                                        alt={`${advisor.name} — ${advisor.role}`}
+                                        referrerPolicy="no-referrer"
+                                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                                    />
+                                    <div
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#021624]/85 via-[#021624]/30 to-transparent"
+                                    />
+                                    <svg
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-16 opacity-45"
+                                    >
+                                        <defs>
+                                            <pattern
+                                                id={`advisorHalftone-${idx}`}
+                                                width="5"
+                                                height="5"
+                                                patternUnits="userSpaceOnUse"
+                                            >
+                                                <circle cx="1.5" cy="1.5" r="0.9" fill="#021624"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="100%" height="100%" fill={`url(#advisorHalftone-${idx})`}/>
+                                    </svg>
+                                    <span
+                                        className="absolute bottom-3 left-3.5 text-[11px] font-medium tracking-wide text-secondary">
                                             {advisor.specialty}
                                         </span>
-                                    </div>
+                                </div>
 
+                                <div className="relative z-10 p-6">
                                     {/* Card Header matching Support that fits */}
                                     <div className="pb-5 border-b border-border/70">
                                         <h3 className="font-sans text-2xl font-bold tracking-tight text-primary">
@@ -496,20 +519,20 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                     <ul className="space-y-2.5 text-sm text-foreground">
                                         {advisor.highlights.map((item) => (
                                             <li key={item} className="flex items-center gap-2.5">
-                                                <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                                <Check className="w-3.5 h-3.5 text-primary/80 shrink-0"/>
                                                 <span>{item}</span>
                                             </li>
                                         ))}
                                     </ul>
+                                    <button
+                                        type="button"
+                                        onClick={() => onBookClick?.(true)}
+                                        className="relative z-10 mt-8 w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
+                                    >
+                                        {advisor.cta}
+                                    </button>
                                 </div>
 
-                                <button
-                                    type="button"
-                                    onClick={() => onBookClick?.(true)}
-                                    className="relative z-10 mt-8 w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
-                                >
-                                    {advisor.cta}
-                                </button>
                             </div>
                         ))}
                     </div>
@@ -527,7 +550,8 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                             Considered advice. Everyday clarity.
                         </h2>
                         <p className="md:col-span-6 text-muted-foreground text-base leading-relaxed">
-                            Straightforward perspectives for managing taxes, insurance protection, and professional growth.
+                            Straightforward perspectives for managing taxes, insurance protection, and professional
+                            growth.
                         </p>
                     </div>
 
@@ -535,7 +559,7 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                         {/* Featured Left Card */}
                         <Link
                             to="/services/$serviceId"
-                            params={{ serviceId: "tax-preparation" }}
+                            params={{serviceId: "tax-preparation"}}
                             className="lg:col-span-6 bg-surface border border-border/70 rounded-2xl p-6 flex flex-col justify-between hover:border-primary/40 transition-colors group"
                         >
                             <div>
@@ -554,12 +578,14 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                     How year-round tax planning reduces surprises before April.
                                 </h3>
                                 <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                    A practical look at deductions, entity elections, and quarterly estimates that protect your bottom line.
+                                    A practical look at deductions, entity elections, and quarterly estimates that
+                                    protect your bottom line.
                                 </p>
                             </div>
-                            <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
+                            <span
+                                className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
                                 Explore Tax Preparation
-                                <ArrowRight className="w-3.5 h-3.5" />
+                                <ArrowRight className="w-3.5 h-3.5"/>
                             </span>
                         </Link>
 
@@ -567,10 +593,11 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                         <div className="lg:col-span-6 flex flex-col gap-6">
                             <Link
                                 to="/services/$serviceId"
-                                params={{ serviceId: "comprehensive-insurance" }}
+                                params={{serviceId: "comprehensive-insurance"}}
                                 className="flex-1 bg-surface border border-border/70 rounded-2xl p-6 flex flex-col sm:flex-row gap-5 items-center hover:border-primary/40 transition-colors group"
                             >
-                                <div className="w-full sm:w-40 aspect-[4/3] rounded-xl overflow-hidden bg-muted shrink-0">
+                                <div
+                                    className="w-full sm:w-40 aspect-[4/3] rounded-xl overflow-hidden bg-muted shrink-0">
                                     <img
                                         src={officeLobbyPhoto}
                                         alt="Pneuma advisory office"
@@ -585,9 +612,10 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                     <h3 className="font-serif text-xl font-bold text-primary leading-snug">
                                         Understanding life insurance with living benefits.
                                     </h3>
-                                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
+                                    <span
+                                        className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
                                         Explore coverage
-                                        <ArrowRight className="w-3.5 h-3.5" />
+                                        <ArrowRight className="w-3.5 h-3.5"/>
                                     </span>
                                 </div>
                             </Link>
@@ -596,7 +624,8 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                 to="/career"
                                 className="flex-1 bg-surface border border-border/70 rounded-2xl p-6 flex flex-col sm:flex-row gap-5 items-center hover:border-primary/40 transition-colors group"
                             >
-                                <div className="w-full sm:w-40 aspect-[4/3] rounded-xl overflow-hidden bg-muted shrink-0">
+                                <div
+                                    className="w-full sm:w-40 aspect-[4/3] rounded-xl overflow-hidden bg-muted shrink-0">
                                     <img
                                         src={advisorTaxPhoto}
                                         alt="Doctor Tax School mentorship"
@@ -611,9 +640,10 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                     <h3 className="font-serif text-xl font-bold text-primary leading-snug">
                                         Build your career with Doctor Tax School &amp; software support.
                                     </h3>
-                                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
+                                    <span
+                                        className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
                                         View careers &amp; training
-                                        <ArrowRight className="w-3.5 h-3.5" />
+                                        <ArrowRight className="w-3.5 h-3.5"/>
                                     </span>
                                 </div>
                             </Link>
