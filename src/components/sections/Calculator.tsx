@@ -81,8 +81,31 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
 
                     {/* Right Framed Interactive Snapshot Card */}
                     <div className="lg:col-span-7">
-                        <div className="rounded-2xl overflow-hidden bg-gradient-to-br from-[#00395c] via-[#074d6e] to-[#0f6b56] p-5 sm:p-8 lg:p-10 shadow-sm">
-                            <div className="bg-background text-foreground rounded-xl p-6 sm:p-8 shadow-2xl border border-black/5">
+                        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#00395c] via-[#074d6e] to-[#0f6b56] p-5 sm:p-8 lg:p-10 shadow-sm">
+                            {/* Ambient Brand Glow + Halftone Matrix Texture */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+                            >
+                                <div className="absolute -bottom-32 -right-12 w-[560px] h-[280px] rounded-full bg-accent/35 blur-3xl" />
+                                <div className="absolute -bottom-24 right-20 w-[360px] h-[180px] rounded-full bg-secondary/25 blur-3xl" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-primary/45 via-transparent to-transparent" />
+                                <svg className="absolute inset-0 w-full h-full opacity-55">
+                                    <defs>
+                                        <pattern
+                                            id="pneumaHalftone"
+                                            width="5"
+                                            height="5"
+                                            patternUnits="userSpaceOnUse"
+                                        >
+                                            <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                        </pattern>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="url(#pneumaHalftone)" />
+                                </svg>
+                            </div>
+
+                            <div className="bg-background text-foreground rounded-xl p-6 sm:p-8 shadow-2xl border border-black/5 relative z-50">
                                 {/* Card Top Header */}
                                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-border/70">
                                     <div>

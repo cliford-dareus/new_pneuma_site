@@ -7,9 +7,32 @@ export default function Contact() {
 
     return (
         <section id="contact" className="pt-4 bg-background">
-            <div className="bg-primary text-primary-foreground rounded-t-3xl py-16 md:py-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid lg:grid-cols-12 gap-12 items-start">
+            <div className="relative overflow-hidden bg-[#021624] text-primary-foreground rounded-t-3xl pt-16 md:pt-20">
+                {/* Ambient Brand Glow + Halftone Matrix Texture (flows into Footer) */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+                >
+                    <div className="absolute -top-28 -left-24 w-[480px] h-[320px] rounded-full bg-accent/30 blur-3xl" />
+                    <div className="absolute -top-14 left-12 w-[300px] h-[200px] rounded-full bg-secondary/15 blur-3xl" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/15 to-transparent" />
+                    <svg className="absolute inset-0 w-full h-full opacity-55">
+                        <defs>
+                            <pattern
+                                id="pneumaHalftoneContact"
+                                width="5"
+                                height="5"
+                                patternUnits="userSpaceOnUse"
+                            >
+                                <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#pneumaHalftoneContact)" />
+                    </svg>
+                </div>
+
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="pb-16 md:pb-20 border-b border-white/10 grid lg:grid-cols-12 gap-12 items-start">
                         {/* Left Column */}
                         <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
                             <div className="space-y-5">
@@ -120,7 +143,7 @@ export default function Contact() {
                                                 <select
                                                     id="contact-service"
                                                     name="service"
-                                                    className="w-full px-4 py-3 rounded-lg bg-primary border border-white/15 text-sm text-white focus:outline-none focus:border-secondary transition-colors"
+                                                    className="w-full px-4 py-3 rounded-lg bg-[#051f30] border border-white/15 text-sm text-white focus:outline-none focus:border-secondary transition-colors"
                                                 >
                                                     <option value="">Select a service...</option>
                                                     <option value="Tax Preparation">Tax Preparation &amp; Planning</option>

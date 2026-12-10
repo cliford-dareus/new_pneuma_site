@@ -14,22 +14,28 @@ type TestimonialsProps = {
 
 const clientStories = [
     {
+        service: "Tax Preparation",
         quote: "Pneuma Financials transformed how I manage my business taxes. Their proactive approach saved me thousands this year alone.",
         author: "Sarah Jenkins",
         role: "CEO, TechStart Inc.",
         label: "TechStart Inc. · Client Story",
+        outcome: "Proactive tax planning & multi-state business filing",
     },
     {
+        service: "Complete Tax & Shield",
         quote: "Finding the right insurance felt impossible until I spoke with the team at Pneuma. They explained everything clearly and got me better coverage for less.",
         author: "Michael Ross",
         role: "Homeowner & Policyholder",
         label: "Family Protection · Client Story",
+        outcome: "Life coverage with living benefits & ACA health review",
     },
     {
+        service: "Business & Immigration",
         quote: "Professional, reliable, and incredibly knowledgeable. I've trusted them with both my personal and business finances for over a decade.",
         author: "David Chen",
         role: "Restaurant Owner",
         label: "Hospitality Group · Client Story",
+        outcome: "Over 10 years of combined personal & business advisory",
     },
 ];
 
@@ -44,19 +50,40 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
 
     const advisors = [
         {
+            specialty: "Tax Preparation",
             name: "Elena Navarro, EA",
             role: "Managing Tax Partner",
             image: advisorTaxPhoto,
+            highlights: [
+                "Federal & multi-state returns",
+                "IRS representation & planning",
+            ],
+            cta: "Meet with Elena",
+            featured: false,
         },
         {
+            specialty: "Complete Tax & Shield",
             name: "Marcus Lin, CLU",
             role: "Insurance & Living Benefits Lead",
             image: advisorInsurancePhoto,
+            highlights: [
+                "Life coverage with living benefits",
+                "ACA health & retirement strategy",
+            ],
+            cta: "Meet with Marcus",
+            featured: true,
         },
         {
+            specialty: "Business & Immigration",
             name: "Camila Reyes",
             role: "Business & Immigration Advisory",
             image: advisorServicesPhoto,
+            highlights: [
+                "LLC & S-Corp formation",
+                "Certified translation & USCIS forms",
+            ],
+            cta: "Meet with Camila",
+            featured: false,
         },
     ];
 
@@ -277,43 +304,89 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                         </p>
                     </div>
 
-                    <div className="grid lg:grid-cols-12 gap-8 items-center">
+                    <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+                        {/* Left Photo Frame with Midnight-Navy + Halftone bridge */}
                         <div className="lg:col-span-7">
-                            <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-muted border border-border/70">
+                            <div className="relative rounded-2xl overflow-hidden aspect-[4/3] lg:h-full lg:aspect-auto min-h-[300px] bg-[#021624] border border-border/70">
                                 <img
                                     src={clientStoryPhoto}
                                     alt="Small business owner supported by Pneuma & DoctorTax"
                                     referrerPolicy="no-referrer"
                                     className="w-full h-full object-cover"
                                 />
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#021624]/90 via-[#021624]/40 to-transparent"
+                                />
+                                <svg
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-24 opacity-45"
+                                >
+                                    <defs>
+                                        <pattern
+                                            id="storyHalftone"
+                                            width="5"
+                                            height="5"
+                                            patternUnits="userSpaceOnUse"
+                                        >
+                                            <circle cx="1.5" cy="1.5" r="0.9" fill="#021624" />
+                                        </pattern>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="url(#storyHalftone)" />
+                                </svg>
+                                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
+                                    <span className="text-xs font-medium tracking-wide text-secondary">
+                                        {currentStory.label}
+                                    </span>
+                                    <span className="text-xs font-medium tabular-nums text-white/80">
+                                        0{activeStory + 1} / 0{clientStories.length}
+                                    </span>
+                                </div>
                             </div>
                         </div>
 
+                        {/* Right Story Card matching Support that fits & Advisory team */}
                         <div className="lg:col-span-5">
-                            <div className="bg-surface border border-border/70 rounded-2xl p-7 sm:p-9">
-                                <p className="text-xs font-medium text-muted-foreground mb-5">
-                                    {currentStory.label}
-                                </p>
-                                <blockquote className="font-serif text-xl sm:text-2xl text-primary leading-snug italic">
-                                    &ldquo;{currentStory.quote}&rdquo;
-                                </blockquote>
-                                <div className="mt-6 pt-5 border-t border-border/70">
-                                    <p className="font-semibold text-sm text-primary">
-                                        {currentStory.author}
-                                    </p>
-                                    <p className="text-xs text-muted-foreground mt-0.5">
-                                        {currentStory.role}
-                                    </p>
+                            <div className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-7 sm:p-8 h-full flex flex-col justify-between">
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-44"
+                                >
+                                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 via-accent/15 to-transparent" />
+                                    <div className="absolute -bottom-10 -left-8 w-48 h-32 rounded-full bg-primary/15 blur-2xl" />
+                                    <div className="absolute -bottom-8 right-0 w-52 h-36 rounded-full bg-secondary/65 blur-2xl" />
                                 </div>
 
-                                <div className="mt-7 flex items-center justify-between gap-4">
+                                <div className="relative z-10">
+                                    <div className="pb-5 border-b border-border/70">
+                                        <p className="text-xs font-medium text-muted-foreground">
+                                            {currentStory.service}
+                                        </p>
+                                        <h3 className="mt-1.5 font-sans text-2xl font-bold tracking-tight text-primary">
+                                            {currentStory.author}
+                                        </h3>
+                                        <p className="text-sm text-muted-foreground mt-0.5">
+                                            {currentStory.role}
+                                        </p>
+                                    </div>
+
+                                    <blockquote className="mt-6 font-serif text-xl sm:text-[22px] text-primary leading-snug italic">
+                                        &ldquo;{currentStory.quote}&rdquo;
+                                    </blockquote>
+
+                                    <div className="mt-5 flex items-center gap-2.5 text-xs sm:text-sm text-foreground">
+                                        <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                        <span>{currentStory.outcome}</span>
+                                    </div>
+                                </div>
+
+                                <div className="relative z-10 mt-8 pt-5 border-t border-border/60 flex items-center justify-between gap-4">
                                     <button
                                         type="button"
                                         onClick={() => onBookClick?.(true)}
-                                        className="text-sm font-medium text-primary underline underline-offset-4 hover:text-accent transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                        className="w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
                                     >
                                         Find the support you need
-                                        <ArrowRight className="w-3.5 h-3.5" />
                                     </button>
 
                                     <div className="flex items-center gap-2">
@@ -321,7 +394,7 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                             type="button"
                                             onClick={prevStory}
                                             aria-label="Previous client story"
-                                            className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-primary hover:border-primary/40 transition-colors cursor-pointer"
+                                            className="w-8 h-8 rounded-lg border border-border/80 bg-background/90 flex items-center justify-center text-primary hover:border-primary/40 transition-colors cursor-pointer"
                                         >
                                             <ChevronLeft className="w-4 h-4" />
                                         </button>
@@ -329,7 +402,7 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                                             type="button"
                                             onClick={nextStory}
                                             aria-label="Next client story"
-                                            className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-primary hover:border-primary/40 transition-colors cursor-pointer"
+                                            className="w-8 h-8 rounded-lg border border-border/80 bg-background/90 flex items-center justify-center text-primary hover:border-primary/40 transition-colors cursor-pointer"
                                         >
                                             <ChevronRight className="w-4 h-4" />
                                         </button>
@@ -356,25 +429,87 @@ export default function Testimonials({ onBookClick }: TestimonialsProps) {
                         </p>
                     </div>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {advisors.map((advisor) => (
-                            <div key={advisor.name} className="group">
-                                <div className="rounded-2xl overflow-hidden aspect-[4/5] bg-muted border border-border/70">
-                                    <img
-                                        src={advisor.image}
-                                        alt={`${advisor.name} — ${advisor.role}`}
-                                        referrerPolicy="no-referrer"
-                                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-                                    />
-                                </div>
-                                <div className="mt-4">
-                                    <h3 className="font-serif text-lg font-bold text-primary">
-                                        {advisor.name}
-                                    </h3>
-                                    <p className="text-xs text-muted-foreground mt-0.5">
-                                        {advisor.role}
+                    <div className="grid md:grid-cols-3 gap-6 items-stretch">
+                        {advisors.map((advisor, idx) => (
+                            <div
+                                key={advisor.name}
+                                className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-6 sm:p-7 flex flex-col justify-between group"
+                            >
+                                {advisor.featured && (
+                                    <div
+                                        aria-hidden="true"
+                                        className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-44"
+                                    >
+                                        <div className="absolute inset-0 bg-gradient-to-t from-secondary/45 via-accent/15 to-transparent" />
+                                        <div className="absolute -bottom-10 -left-8 w-48 h-32 rounded-full bg-primary/15 blur-2xl" />
+                                        <div className="absolute -bottom-8 right-0 w-52 h-36 rounded-full bg-secondary/70 blur-2xl" />
+                                    </div>
+                                )}
+
+                                <div className="relative z-10">
+                                    {/* Portrait framed with Midnight-Navy + Halftone bridge */}
+                                    <div className="relative rounded-xl overflow-hidden aspect-[4/4.2] bg-[#021624] border border-border/60 mb-6">
+                                        <img
+                                            src={advisor.image}
+                                            alt={`${advisor.name} — ${advisor.role}`}
+                                            referrerPolicy="no-referrer"
+                                            className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                                        />
+                                        <div
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#021624]/85 via-[#021624]/30 to-transparent"
+                                        />
+                                        <svg
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-16 opacity-45"
+                                        >
+                                            <defs>
+                                                <pattern
+                                                    id={`advisorHalftone-${idx}`}
+                                                    width="5"
+                                                    height="5"
+                                                    patternUnits="userSpaceOnUse"
+                                                >
+                                                    <circle cx="1.5" cy="1.5" r="0.9" fill="#021624" />
+                                                </pattern>
+                                            </defs>
+                                            <rect width="100%" height="100%" fill={`url(#advisorHalftone-${idx})`} />
+                                        </svg>
+                                        <span className="absolute bottom-3 left-3.5 text-[11px] font-medium tracking-wide text-secondary">
+                                            {advisor.specialty}
+                                        </span>
+                                    </div>
+
+                                    {/* Card Header matching Support that fits */}
+                                    <div className="pb-5 border-b border-border/70">
+                                        <h3 className="font-sans text-2xl font-bold tracking-tight text-primary">
+                                            {advisor.name}
+                                        </h3>
+                                        <p className="text-sm text-muted-foreground mt-1">
+                                            {advisor.role}
+                                        </p>
+                                    </div>
+
+                                    <p className="mt-5 mb-3 text-xs font-medium text-muted-foreground">
+                                        Focus areas
                                     </p>
+                                    <ul className="space-y-2.5 text-sm text-foreground">
+                                        {advisor.highlights.map((item) => (
+                                            <li key={item} className="flex items-center gap-2.5">
+                                                <Check className="w-3.5 h-3.5 text-primary/80 shrink-0" />
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => onBookClick?.(true)}
+                                    className="relative z-10 mt-8 w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg hover:bg-primary/90 transition-colors cursor-pointer"
+                                >
+                                    {advisor.cta}
+                                </button>
                             </div>
                         ))}
                     </div>
