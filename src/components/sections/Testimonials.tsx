@@ -555,95 +555,176 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                         </p>
                     </div>
 
-                    <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-                        {/* Featured Left Card */}
+                    <div className="space-y-6">
+                        {/* Row 1: Full-Width Midnight-Navy Halftone Featured Guide */}
                         <Link
                             to="/services/$serviceId"
                             params={{serviceId: "tax-preparation"}}
-                            className="lg:col-span-6 bg-surface border border-border/70 rounded-2xl p-6 flex flex-col justify-between hover:border-primary/40 transition-colors group"
+                            className="relative overflow-hidden bg-[#021624] text-white border border-white/10 rounded-2xl grid lg:grid-cols-12 items-stretch hover:border-secondary/40 transition-colors group"
                         >
-                            <div>
-                                <div className="rounded-xl overflow-hidden aspect-[16/9] bg-muted mb-6">
-                                    <img
-                                        src={conferencePhoto}
-                                        alt="Advisors reviewing financial projections"
-                                        referrerPolicy="no-referrer"
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-                                <p className="text-xs text-muted-foreground mb-2">
-                                    01 · Tax strategy · Guide
-                                </p>
-                                <h3 className="font-serif text-2xl font-bold text-primary leading-snug">
-                                    How year-round tax planning reduces surprises before April.
-                                </h3>
-                                <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                    A practical look at deductions, entity elections, and quarterly estimates that
-                                    protect your bottom line.
-                                </p>
+                            {/* Ambient Emerald/Mint Halftone Glow */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+                            >
+                                <div className="absolute -bottom-24 -left-16 w-96 h-64 rounded-full bg-accent/25 blur-3xl"/>
+                                <div className="absolute -top-20 left-1/3 w-72 h-52 rounded-full bg-primary/45 blur-3xl"/>
+                                <svg className="absolute inset-0 w-full h-full opacity-50">
+                                    <defs>
+                                        <pattern
+                                            id="leadGuideHalftone"
+                                            width="5"
+                                            height="5"
+                                            patternUnits="userSpaceOnUse"
+                                        >
+                                            <circle cx="1.5" cy="1.5" r="1" fill="#021624"/>
+                                        </pattern>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="url(#leadGuideHalftone)"/>
+                                </svg>
                             </div>
-                            <span
-                                className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
-                                Explore Tax Preparation
-                                <ArrowRight className="w-3.5 h-3.5"/>
-                            </span>
+
+                            <div className="relative z-10 lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+                                <div>
+                                    <div className="pb-6 border-b border-white/15">
+                                        <p className="text-xs font-medium tracking-wide text-secondary mb-2.5">
+                                            01 · Tax strategy · Featured guide
+                                        </p>
+                                        <h3 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+                                            How year-round tax planning reduces surprises before April.
+                                        </h3>
+                                        <p className="text-sm text-white/75 mt-3 leading-relaxed">
+                                            A practical look at deductions, entity elections, and quarterly estimates that
+                                            protect your bottom line.
+                                        </p>
+                                    </div>
+
+                                    <ul className="mt-6 space-y-2.5 text-sm text-white/90">
+                                        <li className="flex items-center gap-2.5">
+                                            <Check className="w-3.5 h-3.5 text-secondary shrink-0"/>
+                                            <span>Entity election &amp; deduction optimization</span>
+                                        </li>
+                                        <li className="flex items-center gap-2.5">
+                                            <Check className="w-3.5 h-3.5 text-secondary shrink-0"/>
+                                            <span>Quarterly estimated payment schedules</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <span className="mt-8 w-fit px-4 py-2 bg-white text-primary text-xs font-semibold rounded-lg group-hover:bg-secondary transition-colors inline-flex items-center gap-1.5">
+                                    Explore Tax Preparation
+                                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"/>
+                                </span>
+                            </div>
+
+                            <div className="relative lg:col-span-6 min-h-[240px] lg:min-h-[340px] overflow-hidden">
+                                <img
+                                    src={conferencePhoto}
+                                    alt="Advisors reviewing financial projections"
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                                />
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#021624] via-[#021624]/30 to-transparent"
+                                />
+                            </div>
                         </Link>
 
-                        {/* 2 Stacked Right Cards */}
-                        <div className="lg:col-span-6 flex flex-col gap-6">
+                        {/* Row 2: Two Side-by-Side Surface Guide Cards */}
+                        <div className="grid md:grid-cols-2 gap-6 items-stretch">
                             <Link
                                 to="/services/$serviceId"
                                 params={{serviceId: "comprehensive-insurance"}}
-                                className="flex-1 bg-surface border border-border/70 rounded-2xl p-6 flex flex-col sm:flex-row gap-5 items-center hover:border-primary/40 transition-colors group"
+                                className="bg-surface border border-border/70 rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-primary/40 transition-colors group"
                             >
-                                <div
-                                    className="w-full sm:w-40 aspect-[4/3] rounded-xl overflow-hidden bg-muted shrink-0">
-                                    <img
-                                        src={officeLobbyPhoto}
-                                        alt="Pneuma advisory office"
-                                        referrerPolicy="no-referrer"
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
                                 <div>
-                                    <p className="text-xs text-muted-foreground mb-1.5">
-                                        02 · Protection · Insurance
+                                    <div className="flex items-start gap-5 pb-5 border-b border-border/70">
+                                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#021624] border border-border/60 shrink-0">
+                                            <img
+                                                src={officeLobbyPhoto}
+                                                alt="Pneuma advisory office"
+                                                referrerPolicy="no-referrer"
+                                                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                                            />
+                                            <div
+                                                aria-hidden="true"
+                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#021624]/80 to-transparent"
+                                            />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-medium text-muted-foreground mb-1.5">
+                                                02 · Protection · Insurance
+                                            </p>
+                                            <h3 className="font-sans text-xl font-bold tracking-tight text-primary leading-snug">
+                                                Understanding life insurance with living benefits.
+                                            </h3>
+                                        </div>
+                                    </div>
+
+                                    <p className="mt-5 text-sm text-muted-foreground leading-relaxed">
+                                        See how modern policies protect household income and provide access to benefits while living.
                                     </p>
-                                    <h3 className="font-serif text-xl font-bold text-primary leading-snug">
-                                        Understanding life insurance with living benefits.
-                                    </h3>
-                                    <span
-                                        className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
+                                </div>
+
+                                <div className="mt-6 flex items-center justify-between gap-4">
+                                    <span className="w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg group-hover:bg-primary/90 transition-colors inline-flex items-center gap-1.5">
                                         Explore coverage
-                                        <ArrowRight className="w-3.5 h-3.5"/>
+                                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"/>
+                                    </span>
+                                    <span className="text-xs text-muted-foreground">
+                                        Life &amp; ACA plans
                                     </span>
                                 </div>
                             </Link>
 
                             <Link
                                 to="/career"
-                                className="flex-1 bg-surface border border-border/70 rounded-2xl p-6 flex flex-col sm:flex-row gap-5 items-center hover:border-primary/40 transition-colors group"
+                                className="relative overflow-hidden bg-surface border border-border/70 rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-primary/40 transition-colors group"
                             >
                                 <div
-                                    className="w-full sm:w-40 aspect-[4/3] rounded-xl overflow-hidden bg-muted shrink-0">
-                                    <img
-                                        src={advisorTaxPhoto}
-                                        alt="Doctor Tax School mentorship"
-                                        referrerPolicy="no-referrer"
-                                        className="w-full h-full object-cover object-top"
-                                    />
+                                    aria-hidden="true"
+                                    className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-32"
+                                >
+                                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/35 via-accent/10 to-transparent"/>
                                 </div>
-                                <div>
-                                    <p className="text-xs text-muted-foreground mb-1.5">
-                                        03 · Training · Doctor Tax School
+
+                                <div className="relative z-10">
+                                    <div className="flex items-start gap-5 pb-5 border-b border-border/70">
+                                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#021624] border border-border/60 shrink-0">
+                                            <img
+                                                src={advisorTaxPhoto}
+                                                alt="Doctor Tax School mentorship"
+                                                referrerPolicy="no-referrer"
+                                                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                                            />
+                                            <div
+                                                aria-hidden="true"
+                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#021624]/80 to-transparent"
+                                            />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-medium text-muted-foreground mb-1.5">
+                                                03 · Training · Doctor Tax School
+                                            </p>
+                                            <h3 className="font-sans text-xl font-bold tracking-tight text-primary leading-snug">
+                                                Build your career with Doctor Tax School &amp; software support.
+                                            </h3>
+                                        </div>
+                                    </div>
+
+                                    <p className="mt-5 text-sm text-muted-foreground leading-relaxed">
+                                        Hands-on tax preparation education, bilingual mentorship, and software training for new and experienced preparers.
                                     </p>
-                                    <h3 className="font-serif text-xl font-bold text-primary leading-snug">
-                                        Build your career with Doctor Tax School &amp; software support.
-                                    </h3>
-                                    <span
-                                        className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline underline-offset-4 group-hover:text-accent transition-colors">
+                                </div>
+
+                                <div className="relative z-10 mt-6 flex items-center justify-between gap-4">
+                                    <span className="w-fit px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-lg group-hover:bg-primary/90 transition-colors inline-flex items-center gap-1.5">
                                         View careers &amp; training
-                                        <ArrowRight className="w-3.5 h-3.5"/>
+                                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"/>
+                                    </span>
+                                    <span className="text-xs text-muted-foreground">
+                                        Mentorship &amp; software
                                     </span>
                                 </div>
                             </Link>
