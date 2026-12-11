@@ -29,7 +29,7 @@ export default function Hero({isScheduleClick}: HeroProps) {
                         <svg className="absolute inset-0 w-full h-full opacity-5">
                             <defs>
                                 <pattern
-                                    id="pneumaHalftone"
+                                    id="pneumaHalftoneHero"
                                     width="5"
                                     height="5"
                                     patternUnits="userSpaceOnUse"
@@ -37,11 +37,11 @@ export default function Hero({isScheduleClick}: HeroProps) {
                                     <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
                                 </pattern>
                             </defs>
-                            <rect width="100%" height="100%" fill="url(#pneumaHalftone)" />
+                            <rect width="100%" height="100%" fill="url(#pneumaHalftoneHero)" />
                         </svg>
                     </div>
 
-                    <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
+                    <div className="relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
                         {/* Left Column */}
                         <div className="lg:col-span-6 flex flex-col justify-between py-2">
                             <div>

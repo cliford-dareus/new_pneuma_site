@@ -93,7 +93,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                                 <svg className="absolute inset-0 w-full h-full opacity-55">
                                     <defs>
                                         <pattern
-                                            id="pneumaHalftone"
+                                            id="pneumaHalftoneCalculator"
                                             width="5"
                                             height="5"
                                             patternUnits="userSpaceOnUse"
@@ -101,11 +101,11 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                                             <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
                                         </pattern>
                                     </defs>
-                                    <rect width="100%" height="100%" fill="url(#pneumaHalftone)" />
+                                    <rect width="100%" height="100%" fill="url(#pneumaHalftoneCalculator)" />
                                 </svg>
                             </div>
 
-                            <div className="bg-background text-foreground rounded-xl p-6 sm:p-8 shadow-2xl border border-black/5 relative z-5">
+                            <div className="bg-background text-foreground rounded-xl p-6 sm:p-8 shadow-2xl border border-black/5 relative z-10">
                                 {/* Card Top Header */}
                                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-border/70">
                                     <div>
