@@ -15,7 +15,7 @@ export default function Hero({isScheduleClick}: HeroProps) {
     };
 
     return (
-        <section className="pt-8 pb-12 md:pt-14 md:pb-20 bg-background">
+        <section className="pt-4 pb-12 md:pt-6 md:pb-20 bg-background">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="relative overflow-hidden border border-border/70 rounded-3xl p-6 sm:p-8 lg:p-12">
                     {/* Ambient Brand Glow + Halftone Matrix Texture */}
@@ -49,7 +49,7 @@ export default function Hero({isScheduleClick}: HeroProps) {
                                     Tax preparation, insurance &amp; advisory
                                 </p>
 
-                                <h1 className="font-serif font-bold text-primary leading-[1.06] tracking-tight text-balance text-5xl sm:text-6xl lg:text-[3.95rem] mb-6">
+                                <h1 className="font-serif font-bold text-primary leading-[1.08] tracking-tight text-balance text-4xl sm:text-5xl lg:text-[3.5rem] mb-6">
                                     Secure your future.{" "}
                                     <span className="italic font-normal text-foreground">
                                     A clearer way forward.

@@ -105,7 +105,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                                 </svg>
                             </div>
 
-                            <div className="bg-background text-foreground rounded-xl p-6 sm:p-8 shadow-2xl border border-black/5 relative z-50">
+                            <div className="bg-background text-foreground rounded-xl p-6 sm:p-8 shadow-2xl border border-black/5 relative z-5">
                                 {/* Card Top Header */}
                                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-border/70">
                                     <div>
