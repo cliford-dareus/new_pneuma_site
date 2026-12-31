@@ -16,7 +16,7 @@ export default function Contact() {
 
     return (
         <section id="contact" className="pt-4 bg-background">
-            <div className="relative overflow-hidden bg-[#021624] text-primary-foreground rounded-t-3xl pt-16 md:pt-24">
+            <div className="relative overflow-hidden bg-[#031929] text-primary-foreground rounded-t-3xl pt-16 md:pt-24">
                 {/* Ambient Brand Glow + Halftone Matrix Texture (flows seamlessly into Footer) */}
                 <div
                     aria-hidden="true"
@@ -33,7 +33,7 @@ export default function Contact() {
                                 height="5"
                                 patternUnits="userSpaceOnUse"
                             >
-                                <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                             </pattern>
                         </defs>
                         <rect width="100%" height="100%" fill="url(#pneumaHalftoneContact)" />

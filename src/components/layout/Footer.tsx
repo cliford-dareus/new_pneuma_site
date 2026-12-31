@@ -3,7 +3,7 @@ import { Facebook, Instagram, Linkedin } from "lucide-react";
 
 export default function Footer() {
     return (
-        <footer className="relative overflow-hidden bg-[#021624] text-white">
+        <footer className="relative overflow-hidden bg-[#031929] text-white">
             {/* Ambient Brand Glow + Halftone Matrix Texture */}
             <div
                 aria-hidden="true"
@@ -20,7 +20,7 @@ export default function Footer() {
                             height="5"
                             patternUnits="userSpaceOnUse"
                         >
-                            <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                            <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                         </pattern>
                     </defs>
                     <rect width="100%" height="100%" fill="url(#pneumaHalftone)" />
@@ -46,7 +46,7 @@ export default function Footer() {
                                     d="M24 4C12.954 4 4 12.954 4 24c0 1.38.14 2.728.406 4.03H16.5c4.694 0 8.5-3.806 8.5-8.5V4.03A20.17 20.17 0 0 0 24 4Z"
                                     fill="#ffffff"
                                 />
-                                <circle cx="14.5" cy="14.5" r="5" fill="#8ff6ae" />
+                                <circle cx="14.5" cy="14.5" r="5" fill="#8fd4ff" />
                                 <path
                                     d="M29 8.67V24c0 6.627-5.373 12-12 12H7.67C11.174 40.822 17.203 44 24 44c11.046 0 20-8.954 20-20 0-8.397-5.174-15.585-12.5-18.55A19.91 19.91 0 0 0 29 8.67Z"
                                     fill="#ffffff"

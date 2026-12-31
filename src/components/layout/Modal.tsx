@@ -178,7 +178,7 @@ export function Modal({ isOpen, onClose }: Props) {
                     <DialogTitle className="sr-only">Request a Consultation</DialogTitle>
                     <div className="grid md:grid-cols-12 h-full">
                         {/* Left Midnight-Navy Halftone Sidebar */}
-                        <div className="md:col-span-5 relative overflow-hidden bg-[#021624] p-7 sm:p-8 text-white flex flex-col justify-between">
+                        <div className="md:col-span-5 relative overflow-hidden bg-[#031929] p-7 sm:p-8 text-white flex flex-col justify-between">
                             <div
                                 aria-hidden="true"
                                 className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -193,7 +193,7 @@ export function Modal({ isOpen, onClose }: Props) {
                                             height="5"
                                             patternUnits="userSpaceOnUse"
                                         >
-                                            <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                            <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                         </pattern>
                                     </defs>
                                     <rect width="100%" height="100%" fill="url(#modalHalftone)" />

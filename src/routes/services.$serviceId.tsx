@@ -64,7 +64,7 @@ function RouteComponent() {
                                         height="5"
                                         patternUnits="userSpaceOnUse"
                                     >
-                                        <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                        <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                     </pattern>
                                 </defs>
                                 <rect width="100%" height="100%" fill="url(#serviceHeroHalftone)" />
@@ -112,7 +112,7 @@ function RouteComponent() {
 
                             {/* Right Midnight-Navy Service Snapshot Card */}
                             <div className="lg:col-span-5">
-                                <div className="relative overflow-hidden h-full bg-[#021624] text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-white/10">
+                                <div className="relative overflow-hidden h-full bg-[#031929] text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-white/10">
                                     <div
                                         aria-hidden="true"
                                         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -127,7 +127,7 @@ function RouteComponent() {
                                                     height="5"
                                                     patternUnits="userSpaceOnUse"
                                                 >
-                                                    <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                                    <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                                 </pattern>
                                             </defs>
                                             <rect width="100%" height="100%" fill="url(#serviceCardHalftone)" />
@@ -247,7 +247,7 @@ function RouteComponent() {
                     <div className="lg:col-span-4">
                         <div className="sticky top-28 space-y-6">
                             {service.benefits && service.benefits.length > 0 && (
-                                <div className="relative overflow-hidden p-7 rounded-2xl bg-[#021624] text-white border border-white/10">
+                                <div className="relative overflow-hidden p-7 rounded-2xl bg-[#031929] text-white border border-white/10">
                                     <div
                                         aria-hidden="true"
                                         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -261,7 +261,7 @@ function RouteComponent() {
                                                     height="5"
                                                     patternUnits="userSpaceOnUse"
                                                 >
-                                                    <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                                    <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                                 </pattern>
                                             </defs>
                                             <rect width="100%" height="100%" fill="url(#benefitsHalftone)" />
@@ -330,7 +330,7 @@ function RouteComponent() {
 
             {/* Bottom CTA flowing seamlessly into Footer */}
             <section className="pt-4 bg-background">
-                <div className="relative overflow-hidden bg-[#021624] text-white rounded-t-3xl pt-16 md:pt-20">
+                <div className="relative overflow-hidden bg-[#031929] text-white rounded-t-3xl pt-16 md:pt-20">
                     <div
                         aria-hidden="true"
                         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -345,7 +345,7 @@ function RouteComponent() {
                                     height="5"
                                     patternUnits="userSpaceOnUse"
                                 >
-                                    <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                    <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                 </pattern>
                             </defs>
                             <rect width="100%" height="100%" fill="url(#serviceCtaHalftone)" />

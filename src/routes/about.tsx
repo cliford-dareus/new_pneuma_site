@@ -75,7 +75,7 @@ export default function About() {
                                             height="5"
                                             patternUnits="userSpaceOnUse"
                                         >
-                                            <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                            <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                         </pattern>
                                     </defs>
                                     <rect width="100%" height="100%" fill="url(#aboutHeroHalftone)" />
@@ -139,7 +139,7 @@ export default function About() {
 
                                 {/* Right Team Photo with Midnight-Navy + Halftone Vignette */}
                                 <div className="lg:col-span-6">
-                                    <div className="relative h-full min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-[#021624] border border-border/70">
+                                    <div className="relative h-full min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-[#031929] border border-border/70">
                                         <img
                                             src={teamImage}
                                             alt="Pneuma & DoctorTax advisory team"
@@ -148,7 +148,7 @@ export default function About() {
                                         />
                                         <div
                                             aria-hidden="true"
-                                            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#021624]/95 via-[#021624]/45 to-transparent"
+                                            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#031929]/95 via-[#031929]/45 to-transparent"
                                         />
                                         <svg
                                             aria-hidden="true"
@@ -161,7 +161,7 @@ export default function About() {
                                                     height="5"
                                                     patternUnits="userSpaceOnUse"
                                                 >
-                                                    <circle cx="1.5" cy="1.5" r="0.9" fill="#021624" />
+                                                    <circle cx="1.5" cy="1.5" r="0.9" fill="#031929" />
                                                 </pattern>
                                             </defs>
                                             <rect width="100%" height="100%" fill="url(#aboutPhotoHalftone)" />
@@ -272,7 +272,7 @@ export default function About() {
 
                 {/* Bottom CTA flowing seamlessly into Footer */}
                 <section className="pt-4 bg-background">
-                    <div className="relative overflow-hidden bg-[#021624] text-white rounded-t-3xl pt-16 md:pt-20">
+                    <div className="relative overflow-hidden bg-[#031929] text-white rounded-t-3xl pt-16 md:pt-20">
                         <div
                             aria-hidden="true"
                             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -287,7 +287,7 @@ export default function About() {
                                         height="5"
                                         patternUnits="userSpaceOnUse"
                                     >
-                                        <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                        <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                     </pattern>
                                 </defs>
                                 <rect width="100%" height="100%" fill="url(#aboutCtaHalftone)" />

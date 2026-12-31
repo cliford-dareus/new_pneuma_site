@@ -187,14 +187,14 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                         </mask>
                                     </defs>
                                     <g mask="url(#pneumaMask)">
-                                        <polygon points="0,180 0,95 95,140" fill="#00395c" fillOpacity="0.22"/>
-                                        <polygon points="0,180 95,140 165,180" fill="#16bd4c" fillOpacity="0.32"/>
-                                        <polygon points="95,140 185,105 165,180" fill="#8ff6ae" fillOpacity="0.55"/>
-                                        <polygon points="185,105 275,145 165,180" fill="#16bd4c" fillOpacity="0.26"/>
-                                        <polygon points="275,145 165,180 315,180" fill="#00395c" fillOpacity="0.16"/>
-                                        <polygon points="185,105 320,85 275,145" fill="#8ff6ae" fillOpacity="0.45"/>
-                                        <polygon points="320,85 400,120 275,145" fill="#16bd4c" fillOpacity="0.30"/>
-                                        <polygon points="275,145 400,120 400,180 315,180" fill="#8ff6ae"
+                                        <polygon points="0,180 0,95 95,140" fill="#0072b8" fillOpacity="0.22"/>
+                                        <polygon points="0,180 95,140 165,180" fill="#098377" fillOpacity="0.32"/>
+                                        <polygon points="95,140 185,105 165,180" fill="#8fd4ff" fillOpacity="0.55"/>
+                                        <polygon points="185,105 275,145 165,180" fill="#098377" fillOpacity="0.26"/>
+                                        <polygon points="275,145 165,180 315,180" fill="#0072b8" fillOpacity="0.16"/>
+                                        <polygon points="185,105 320,85 275,145" fill="#8fd4ff" fillOpacity="0.45"/>
+                                        <polygon points="320,85 400,120 275,145" fill="#098377" fillOpacity="0.30"/>
+                                        <polygon points="275,145 400,120 400,180 315,180" fill="#8fd4ff"
                                                  fillOpacity="0.55"/>
                                     </g>
                                 </svg>
@@ -318,7 +318,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                         {/* Left Photo Frame with Midnight-Navy + Halftone bridge */}
                         <div className="lg:col-span-7">
                             <div
-                                className="relative rounded-2xl overflow-hidden aspect-[4/3] lg:h-full lg:aspect-auto min-h-[300px] bg-[#021624] border border-border/70">
+                                className="relative rounded-2xl overflow-hidden aspect-[4/3] lg:h-full lg:aspect-auto min-h-[300px] bg-[#031929] border border-border/70">
                                 <img
                                     src={clientStoryPhoto}
                                     alt="Small business owner supported by Pneuma & DoctorTax"
@@ -327,7 +327,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                 />
                                 <div
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#021624]/90 via-[#021624]/40 to-transparent"
+                                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#031929]/90 via-[#031929]/40 to-transparent"
                                 />
                                 <svg
                                     aria-hidden="true"
@@ -340,7 +340,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                             height="5"
                                             patternUnits="userSpaceOnUse"
                                         >
-                                            <circle cx="1.5" cy="1.5" r="0.9" fill="#021624"/>
+                                            <circle cx="1.5" cy="1.5" r="0.9" fill="#031929"/>
                                         </pattern>
                                     </defs>
                                     <rect width="100%" height="100%" fill="url(#storyHalftone)"/>
@@ -478,7 +478,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                     />
                                     <div
                                         aria-hidden="true"
-                                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#021624]/85 via-[#021624]/30 to-transparent"
+                                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#031929]/85 via-[#031929]/30 to-transparent"
                                     />
                                     <svg
                                         aria-hidden="true"
@@ -491,7 +491,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                                 height="5"
                                                 patternUnits="userSpaceOnUse"
                                             >
-                                                <circle cx="1.5" cy="1.5" r="0.9" fill="#021624"/>
+                                                <circle cx="1.5" cy="1.5" r="0.9" fill="#031929"/>
                                             </pattern>
                                         </defs>
                                         <rect width="100%" height="100%" fill={`url(#advisorHalftone-${idx})`}/>
@@ -560,7 +560,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                         <Link
                             to="/services/$serviceId"
                             params={{serviceId: "tax-preparation"}}
-                            className="relative overflow-hidden bg-[#021624] text-white border border-white/10 rounded-2xl grid lg:grid-cols-12 items-stretch hover:border-secondary/40 transition-colors group"
+                            className="relative overflow-hidden bg-[#031929] text-white border border-white/10 rounded-2xl grid lg:grid-cols-12 items-stretch hover:border-secondary/40 transition-colors group"
                         >
                             {/* Ambient Emerald/Mint Halftone Glow */}
                             <div
@@ -577,7 +577,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                             height="5"
                                             patternUnits="userSpaceOnUse"
                                         >
-                                            <circle cx="1.5" cy="1.5" r="1" fill="#021624"/>
+                                            <circle cx="1.5" cy="1.5" r="1" fill="#031929"/>
                                         </pattern>
                                     </defs>
                                     <rect width="100%" height="100%" fill="url(#leadGuideHalftone)"/>
@@ -626,7 +626,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                 />
                                 <div
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#021624] via-[#021624]/30 to-transparent"
+                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#031929] via-[#031929]/30 to-transparent"
                                 />
                             </div>
                         </Link>
@@ -640,7 +640,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                             >
                                 <div>
                                     <div className="flex items-start gap-5 pb-5 border-b border-border/70">
-                                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#021624] border border-border/60 shrink-0">
+                                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#031929] border border-border/60 shrink-0">
                                             <img
                                                 src={officeLobbyPhoto}
                                                 alt="Pneuma advisory office"
@@ -649,7 +649,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                             />
                                             <div
                                                 aria-hidden="true"
-                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#021624]/80 to-transparent"
+                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#031929]/80 to-transparent"
                                             />
                                         </div>
                                         <div>
@@ -691,7 +691,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
 
                                 <div className="relative z-10">
                                     <div className="flex items-start gap-5 pb-5 border-b border-border/70">
-                                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#021624] border border-border/60 shrink-0">
+                                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#031929] border border-border/60 shrink-0">
                                             <img
                                                 src={advisorTaxPhoto}
                                                 alt="Doctor Tax School mentorship"
@@ -700,7 +700,7 @@ export default function Testimonials({onBookClick}: TestimonialsProps) {
                                             />
                                             <div
                                                 aria-hidden="true"
-                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#021624]/80 to-transparent"
+                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#031929]/80 to-transparent"
                                             />
                                         </div>
                                         <div>

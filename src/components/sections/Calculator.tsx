@@ -81,7 +81,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
 
                     {/* Right Framed Interactive Snapshot Card */}
                     <div className="lg:col-span-7">
-                        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#00395c] via-[#074d6e] to-[#0f6b56] p-5 sm:p-8 lg:p-10 shadow-sm">
+                        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#004f82] via-[#0072b8] to-[#098377] p-5 sm:p-8 lg:p-10 shadow-sm">
                             {/* Ambient Brand Glow + Halftone Matrix Texture */}
                             <div
                                 aria-hidden="true"
@@ -98,7 +98,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                                             height="5"
                                             patternUnits="userSpaceOnUse"
                                         >
-                                            <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                            <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                         </pattern>
                                     </defs>
                                     <rect width="100%" height="100%" fill="url(#pneumaHalftoneCalculator)" />
@@ -268,7 +268,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                                 <span className="absolute top-3.5 left-3.5 w-7 h-7 rounded-md bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center justify-center tabular-nums">
                                     1
                                 </span>
-                                <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-[#002840]/80 backdrop-blur-md border border-white/20 rounded-xl p-3.5 text-white shadow-xl">
+                                <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-[#002f4d]/80 backdrop-blur-md border border-white/20 rounded-xl p-3.5 text-white shadow-xl">
                                     <div className="flex items-start justify-between gap-2.5">
                                         <div className="flex items-center gap-2.5 min-w-0">
                                             <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
@@ -359,11 +359,11 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
                                     referrerPolicy="no-referrer"
                                     className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                                 />
-                                <div className="absolute inset-0 bg-[#002238]/45" />
+                                <div className="absolute inset-0 bg-[#00253d]/45" />
                                 <span className="absolute top-3.5 left-3.5 w-7 h-7 rounded-md bg-black/45 backdrop-blur-sm text-white text-xs font-semibold flex items-center justify-center tabular-nums">
                                     3
                                 </span>
-                                <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-[#002840]/85 backdrop-blur-md border border-white/15 rounded-xl p-3.5 text-white shadow-xl space-y-2.5">
+                                <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 bg-[#002f4d]/85 backdrop-blur-md border border-white/15 rounded-xl p-3.5 text-white shadow-xl space-y-2.5">
                                     <p className="text-[11px] font-semibold text-secondary pb-1.5 border-b border-white/10">
                                         Priority strategy plan
                                     </p>
@@ -394,7 +394,7 @@ const Calculator: React.FC<CalculatorProps> = ({ onDiscussNumbers }) => {
 
                         {/* Step 4: Navy-to-Emerald Atmospheric Card + Service Hub */}
                         <div className="group">
-                            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border/70 bg-gradient-to-br from-[#00395c] via-[#074d6e] to-[#0f6b56] pt-10 px-5 flex items-end justify-center">
+                            <div className="relative aspect-square rounded-2xl overflow-hidden border border-border/70 bg-gradient-to-br from-[#004f82] via-[#0072b8] to-[#098377] pt-10 px-5 flex items-end justify-center">
                                 <span className="absolute top-3.5 left-3.5 w-7 h-7 rounded-md bg-black/30 backdrop-blur-sm text-white text-xs font-semibold flex items-center justify-center tabular-nums">
                                     4
                                 </span>

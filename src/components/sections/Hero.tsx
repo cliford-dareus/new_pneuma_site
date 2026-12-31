@@ -34,7 +34,7 @@ export default function Hero({isScheduleClick}: HeroProps) {
                                     height="5"
                                     patternUnits="userSpaceOnUse"
                                 >
-                                    <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                    <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                 </pattern>
                             </defs>
                             <rect width="100%" height="100%" fill="url(#pneumaHalftoneHero)" />

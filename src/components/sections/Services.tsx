@@ -324,7 +324,7 @@ export default function Services({ onDiscussClick }: ServicesProps) {
 
                         {/* Right Column: Framed Interactive Worksheet / Advisory Preview */}
                         <div className="lg:col-span-7 lg:sticky lg:top-24">
-                            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#00395c] via-[#074d6e] to-[#0f6b56] p-5 sm:p-8 lg:p-10 shadow-sm">
+                            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#004f82] via-[#0072b8] to-[#098377] p-5 sm:p-8 lg:p-10 shadow-sm">
                                 {/* Crisp White Worksheet Surface */}
                                 <div className="bg-background rounded-xl shadow-2xl border border-black/5 overflow-hidden">
                                     {/* Worksheet Breadcrumb Bar */}

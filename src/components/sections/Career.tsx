@@ -61,7 +61,7 @@ function CareerTop({ onInquireClick }: CareerTopProps) {
                                         height="5"
                                         patternUnits="userSpaceOnUse"
                                     >
-                                        <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                        <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                     </pattern>
                                 </defs>
                                 <rect width="100%" height="100%" fill="url(#careerHeroHalftone)" />
@@ -119,7 +119,7 @@ function CareerTop({ onInquireClick }: CareerTopProps) {
 
                             {/* Right Midnight-Navy Halftone Program Card */}
                             <div className="lg:col-span-5">
-                                <div className="relative overflow-hidden h-full bg-[#021624] text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-white/10">
+                                <div className="relative overflow-hidden h-full bg-[#031929] text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between border border-white/10">
                                     <div
                                         aria-hidden="true"
                                         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
@@ -134,7 +134,7 @@ function CareerTop({ onInquireClick }: CareerTopProps) {
                                                     height="5"
                                                     patternUnits="userSpaceOnUse"
                                                 >
-                                                    <circle cx="1.5" cy="1.5" r="1" fill="#021624" />
+                                                    <circle cx="1.5" cy="1.5" r="1" fill="#031929" />
                                                 </pattern>
                                             </defs>
                                             <rect width="100%" height="100%" fill="url(#careerCardHalftone)" />

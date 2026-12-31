@@ -53,76 +53,76 @@
 }
 
 :root {
-  /* Core Brand Palette: Deep Navy (#00395c), Mint/Emerald Green (#8ff6ae / #16bd4c), Crisp Cool-Neutral Surfaces */
+  /* Core Brand Palette: Brand Blue (#0072b8), Midnight Harbor (#031929), Soft Sky (#8fd4ff), Harbor Teal (#098377), Cool Ice Neutrals */
   --background: 0 0% 100%;
-  --foreground: 204 38% 14%;
+  --foreground: 205 50% 14%;
 
-  --surface: 204 28% 97%;
-  --surface-elevated: 204 22% 94%;
+  --surface: 204 42% 97%;
+  --surface-elevated: 204 34% 94%;
 
   --card: 0 0% 100%;
-  --card-foreground: 204 38% 14%;
+  --card-foreground: 205 50% 14%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 204 38% 14%;
+  --popover-foreground: 205 50% 14%;
 
-  --primary: 203 100% 18%; /* #00395c Trustworthy Deep Navy */
+  --primary: 203 100% 36%; /* #0072b8 Brand Blue */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 139 84% 76%; /* Soft Mint Green */
-  --secondary-foreground: 203 100% 14%;
+  --secondary: 203 100% 78%; /* #8fd4ff Soft Sky */
+  --secondary-foreground: 205 86% 12%;
 
-  --muted: 204 20% 94%;
-  --muted-foreground: 206 16% 42%;
+  --muted: 204 28% 93%;
+  --muted-foreground: 205 22% 40%;
 
-  --accent: 139 84% 40%; /* Rich Emerald Green */
+  --accent: 174 87% 27%; /* #098377 Harbor Teal */
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 204 18% 89%;
-  --input: 204 18% 89%;
-  --ring: 203 100% 18%;
+  --border: 204 26% 87%;
+  --input: 204 26% 87%;
+  --ring: 203 100% 36%;
 
-  --chart-1: 203 100% 18%;
-  --chart-2: 139 84% 40%;
-  --chart-3: 139 84% 76%;
-  --chart-4: 206 25% 55%;
-  --chart-5: 204 20% 85%;
+  --chart-1: 203 100% 36%;
+  --chart-2: 174 87% 27%;
+  --chart-3: 203 100% 78%;
+  --chart-4: 205 52% 24%;
+  --chart-5: 204 28% 85%;
 }
 
 .dark {
-  --background: 204 45% 8%;
-  --foreground: 204 20% 96%;
+  --background: 205 86% 9%;
+  --foreground: 204 30% 96%;
 
-  --surface: 204 40% 11%;
-  --surface-elevated: 204 35% 15%;
+  --surface: 205 64% 12%;
+  --surface-elevated: 205 52% 16%;
 
-  --card: 204 40% 11%;
-  --card-foreground: 204 20% 96%;
+  --card: 205 64% 12%;
+  --card-foreground: 204 30% 96%;
 
-  --popover: 204 40% 11%;
-  --popover-foreground: 204 20% 96%;
+  --popover: 205 64% 12%;
+  --popover-foreground: 204 30% 96%;
 
-  --primary: 139 84% 76%;
-  --primary-foreground: 203 100% 12%;
+  --primary: 203 100% 70%;
+  --primary-foreground: 205 86% 9%;
 
-  --secondary: 204 30% 18%;
-  --secondary-foreground: 204 20% 96%;
+  --secondary: 205 42% 18%;
+  --secondary-foreground: 204 30% 96%;
 
-  --muted: 204 30% 18%;
-  --muted-foreground: 204 16% 65%;
+  --muted: 205 40% 18%;
+  --muted-foreground: 204 20% 66%;
 
-  --accent: 139 84% 40%;
+  --accent: 174 72% 42%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62% 30%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 204 28% 20%;
-  --input: 204 28% 20%;
-  --ring: 139 84% 76%;
+  --border: 205 34% 22%;
+  --input: 205 34% 22%;
+  --ring: 203 100% 70%;
 }
 
 @layer base {
